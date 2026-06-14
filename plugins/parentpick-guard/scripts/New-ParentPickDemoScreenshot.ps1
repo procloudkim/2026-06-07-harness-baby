@@ -8,6 +8,9 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+$pluginRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$repoRoot = [System.IO.Path]::GetFullPath((Join-Path $pluginRoot '..\..'))
+
 function Resolve-LocalPath {
     param([Parameter(Mandatory)][string] $Path)
 
@@ -16,6 +19,28 @@ function Resolve-LocalPath {
     }
 
     return [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $Path))
+}
+
+function Test-PathInsideRoot {
+    param(
+        [Parameter(Mandatory)][string] $FullPath,
+        [Parameter(Mandatory)][string] $RootPath
+    )
+
+    $rootWithSeparator = $RootPath.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+    return $FullPath.Equals($RootPath, [System.StringComparison]::OrdinalIgnoreCase) -or
+        $FullPath.StartsWith($rootWithSeparator, [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+function Assert-RepositoryPath {
+    param(
+        [Parameter(Mandatory)][string] $FullPath,
+        [Parameter(Mandatory)][string] $ParameterName
+    )
+
+    if (-not (Test-PathInsideRoot -FullPath $FullPath -RootPath $repoRoot)) {
+        throw "$ParameterName must stay inside repository root: $FullPath"
+    }
 }
 
 function New-SolidBrush {
@@ -163,6 +188,9 @@ function Save-BrandAsset {
 $reportFullPath = Resolve-LocalPath $ReportPath
 $outputFullPath = Resolve-LocalPath $OutputPath
 
+Assert-RepositoryPath -FullPath $reportFullPath -ParameterName 'ReportPath'
+Assert-RepositoryPath -FullPath $outputFullPath -ParameterName 'OutputPath'
+
 if (-not (Test-Path -LiteralPath $reportFullPath)) {
     throw "Report file not found: $reportFullPath"
 }
@@ -172,8 +200,10 @@ Save-CardImage -Path $outputFullPath
 $generated = @($outputFullPath)
 if ($GenerateBrandAssets) {
     $assetDirectory = Split-Path -Parent $outputFullPath
-    $iconPath = Join-Path $assetDirectory 'icon.png'
-    $logoPath = Join-Path $assetDirectory 'logo.png'
+    $iconPath = [System.IO.Path]::GetFullPath((Join-Path $assetDirectory 'icon.png'))
+    $logoPath = [System.IO.Path]::GetFullPath((Join-Path $assetDirectory 'logo.png'))
+    Assert-RepositoryPath -FullPath $iconPath -ParameterName 'Generated icon path'
+    Assert-RepositoryPath -FullPath $logoPath -ParameterName 'Generated logo path'
     Save-BrandAsset -Path $iconPath -Width 128 -Height 128 -Text 'PG'
     Save-BrandAsset -Path $logoPath -Width 512 -Height 256 -Text 'ParentPick Guard'
     $generated += $iconPath

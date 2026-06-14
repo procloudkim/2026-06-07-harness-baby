@@ -129,3 +129,7 @@ ParentPick Guard now defines a separate ranking-channel feasibility gate in `doc
 ### G026 Codex CLI installable mirror
 
 `babygear-risk-radar` now has an installable mirror under `plugins\babygear-risk-radar`, while the canonical root submission files remain in place. The repo-local marketplace points at `./plugins/babygear-risk-radar` because the current Codex CLI discovers marketplace plugins from plugin folders under the marketplace root. The root package and installable mirror use the same cachebuster version so local reinstall visibly refreshes the TUI/CLI cache.
+
+### G027 Two-plugin review hardening
+
+`babygear-risk-radar` remains the canonical parent-facing reasoning workflow, and `parentpick-guard` remains the structured local report generator/regression companion. Because BabyGear now has both a root package and an installable mirror, `scripts\validate-plugin.ps1` treats the mirror as a content-parity contract against root canonical files after normalizing line endings. ParentPick's screenshot generator also now enforces repository containment for report input, screenshot output, and generated brand assets so demo tooling cannot write outside the repository.

@@ -397,6 +397,43 @@ catch {
     $checkedFailureCases.Add('outside-output-path') | Out-Null
 }
 
+$outsideParent = [System.IO.Directory]::GetParent($repoRoot).FullName
+
+try {
+    $outsideScreenshotOutput = Join-Path $outsideParent ("parentpick-guard-outside-screenshot-test-{0}.png" -f [System.Guid]::NewGuid().ToString('N'))
+    & (Join-Path $pluginRoot 'scripts\New-ParentPickDemoScreenshot.ps1') -ReportPath $reportPath -OutputPath $outsideScreenshotOutput -GenerateBrandAssets | Out-Null
+    throw 'Expected screenshot failure for outside-screenshot-output-path, but generation succeeded.'
+}
+catch {
+    if (-not $_.Exception.Message.Contains('OutputPath must stay inside repository root')) {
+        throw "Unexpected screenshot failure for outside-screenshot-output-path. Expected repository containment message but got '$($_.Exception.Message)'."
+    }
+
+    if (Test-Path -LiteralPath $outsideScreenshotOutput) {
+        throw "Screenshot generator wrote outside repository root: $outsideScreenshotOutput"
+    }
+
+    $checkedFailureCases.Add('outside-screenshot-output-path') | Out-Null
+}
+
+try {
+    $outsideScreenshotReport = Join-Path $outsideParent ("parentpick-guard-outside-report-test-{0}.html" -f [System.Guid]::NewGuid().ToString('N'))
+    $insideScreenshotOutput = Join-Path $tempValidationRoot 'outside-report-screenshot.png'
+    & (Join-Path $pluginRoot 'scripts\New-ParentPickDemoScreenshot.ps1') -ReportPath $outsideScreenshotReport -OutputPath $insideScreenshotOutput | Out-Null
+    throw 'Expected screenshot failure for outside-screenshot-report-path, but generation succeeded.'
+}
+catch {
+    if (-not $_.Exception.Message.Contains('ReportPath must stay inside repository root')) {
+        throw "Unexpected screenshot failure for outside-screenshot-report-path. Expected repository containment message but got '$($_.Exception.Message)'."
+    }
+
+    if (Test-Path -LiteralPath $insideScreenshotOutput) {
+        throw "Screenshot generator wrote output for failed outside report path: $insideScreenshotOutput"
+    }
+
+    $checkedFailureCases.Add('outside-screenshot-report-path') | Out-Null
+}
+
 $hostileCaseInput = Join-Path $tempValidationRoot 'hostile-text.json'
 $hostileCaseOutput = Join-Path $tempValidationRoot 'hostile-text.html'
 $hostileData = Get-Content -LiteralPath $examplePath -Raw | ConvertFrom-Json -Depth 32

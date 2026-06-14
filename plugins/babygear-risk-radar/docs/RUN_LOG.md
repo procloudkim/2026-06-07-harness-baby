@@ -81,8 +81,14 @@
 - 2026-06-14 follow-up: G026 Codex CLI marketplace reinstall. The configured `babygear-risk-radar-marketplace` had pointed to an older workspace, so the installed plugin was removed, the marketplace was re-registered from the current repo, and `babygear-risk-radar` was reinstalled from `./plugins/babygear-risk-radar`.
 - G026 verification:
   - `codex plugin marketplace add . --json` returned `installedRoot : D:\KLab\workspace\2026-06-07-harness`.
-  - `codex plugin add babygear-risk-radar@babygear-risk-radar-marketplace --json` installed version `0.1.0+codex.local-20260614-141842` into `C:\Users\K\.codex\plugins\cache\babygear-risk-radar-marketplace\babygear-risk-radar\0.1.0+codex.local-20260614-141842`.
+  - `codex plugin add babygear-risk-radar@babygear-risk-radar-marketplace --json` installed version `0.1.0+codex.local-20260614-142310` into `C:\Users\K\.codex\plugins\cache\babygear-risk-radar-marketplace\babygear-risk-radar\0.1.0+codex.local-20260614-142310`.
   - `codex plugin list --json` reported `installed : True`, `enabled : True`, and source path `D:\KLab\workspace\2026-06-07-harness\plugins\babygear-risk-radar`.
   - `pwsh -NoProfile -File .\scripts\validate-plugin.ps1` exited PASS with `MarketplacePath : ./plugins/babygear-risk-radar`.
   - `pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1`, `pwsh -NoProfile -File .\scripts\Test-ContentSafety.ps1`, and `pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1` exited PASS/READY.
   - Official plugin/skill validators passed after installing `PyYAML` only into `.codex-temp\validator-deps`; the temporary dependency path was removed after path-bounded cleanup.
+- 2026-06-14 review-work follow-up: G027 closed the two blocking review findings from the BabyGear/ParentPick comparison. `plugins\parentpick-guard\scripts\New-ParentPickDemoScreenshot.ps1` now enforces repository containment for `ReportPath`, `OutputPath`, generated `icon.png`, and generated `logo.png`; `scripts\validate-plugin.ps1` now enforces BabyGear root-vs-`plugins\babygear-risk-radar` mirror parity.
+- G027 verification:
+  - `pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1` exited PASS with checked failure cases including `outside-screenshot-output-path` and `outside-screenshot-report-path`.
+  - `pwsh -NoProfile -File .\scripts\validate-plugin.ps1` exited PASS with `RequiredFileCount : 46`.
+  - `pwsh -NoProfile -File .\scripts\Test-ContentSafety.ps1` exited PASS with 38 files scanned.
+  - `pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1` exited READY.

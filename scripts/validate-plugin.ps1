@@ -108,6 +108,30 @@ function ConvertTo-NormalizedText {
     return ($Text -replace "`r`n?", "`n").TrimEnd("`n")
 }
 
+function Assert-BabyGearMirrorParity {
+    param([Parameter(Mandatory)][string] $Root)
+
+    $mirrorRoot = Join-Path $Root 'plugins\babygear-risk-radar'
+    $mirrorFiles = Get-ChildItem -LiteralPath $mirrorRoot -Recurse -File |
+        ForEach-Object { [System.IO.Path]::GetRelativePath($mirrorRoot, $_.FullName) } |
+        Sort-Object
+
+    foreach ($relativePath in $mirrorFiles) {
+        $rootPath = Join-Path $Root $relativePath
+        $mirrorPath = Join-Path $mirrorRoot $relativePath
+
+        if (-not (Test-Path -LiteralPath $rootPath)) {
+            throw "BabyGear mirror file has no root canonical counterpart: $relativePath"
+        }
+
+        $rootText = Get-Content -LiteralPath $rootPath -Raw
+        $mirrorText = Get-Content -LiteralPath $mirrorPath -Raw
+        if ((ConvertTo-NormalizedText -Text $rootText) -ne (ConvertTo-NormalizedText -Text $mirrorText)) {
+            throw "BabyGear mirror file differs from root canonical file: $relativePath"
+        }
+    }
+}
+
 $root = Resolve-LocalPath $RootPath
 $scriptRepoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 if (-not $root.Equals($scriptRepoRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
@@ -170,6 +194,8 @@ $requiredFiles = @(
 foreach ($relativePath in $requiredFiles) {
     Assert-File -Root $root -RelativePath $relativePath
 }
+
+Assert-BabyGearMirrorParity -Root $root
 
 $manifestPath = Join-Path $root '.codex-plugin\plugin.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json -Depth 32
@@ -361,6 +387,8 @@ $validatorScript = Get-Content -LiteralPath (Join-Path $root 'scripts\validate-p
 foreach ($needle in @(
     'RootPath must resolve to this repository root',
     'validate-plugin.ps1 accepted a RootPath outside this repository',
+    'Assert-BabyGearMirrorParity',
+    'BabyGear mirror file differs from root canonical file',
     'parentpick-sample-parity'
 )) {
     Assert-TextContains -Text $validatorScript -Needle $needle -Label 'validate-plugin self-check'
