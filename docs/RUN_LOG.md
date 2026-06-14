@@ -44,7 +44,7 @@
 
 ## 2026-06-10
 
-- ParentPick marketplace drift check: `.agents\plugins\marketplace.json` now includes `parentpick-guard` at `./plugins/parentpick-guard` with `AVAILABLE` and `ON_INSTALL` policy, preserving the existing `babygear-risk-radar` entry.
+- ParentPick marketplace drift check: `.agents\plugins\marketplace.json` now includes `parentpick-guard` at `./plugins/parentpick-guard` with `AVAILABLE` and `ON_INSTALL` policy, and `babygear-risk-radar` is exposed through `./plugins/babygear-risk-radar` for Codex CLI installation.
 - ParentPick verifier hardening: `plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1` now treats a missing ParentPick marketplace entry as a failure instead of skipping marketplace checks.
 - Verification: `pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1` exited PASS with `RequiredFileCount : 17`, `CheckedScriptCount : 5`, and `CheckedToolCount : 1`.
 - Verification: `pwsh -NoProfile -File .\scripts\validate-plugin.ps1` exited PASS with `PluginName : babygear-risk-radar` and `RequiredFileCount : 35`.
@@ -78,3 +78,11 @@
   - `pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1`
   - `pwsh -NoProfile -File .\scripts\validate-plugin.ps1`
   - `pwsh -NoProfile -File .\scripts\Test-ContentSafety.ps1`
+- 2026-06-14 follow-up: G026 Codex CLI marketplace reinstall. The configured `babygear-risk-radar-marketplace` had pointed to an older workspace, so the installed plugin was removed, the marketplace was re-registered from the current repo, and `babygear-risk-radar` was reinstalled from `./plugins/babygear-risk-radar`.
+- G026 verification:
+  - `codex plugin marketplace add . --json` returned `installedRoot : D:\KLab\workspace\2026-06-07-harness`.
+  - `codex plugin add babygear-risk-radar@babygear-risk-radar-marketplace --json` installed version `0.1.0+codex.local-20260614-142310` into `C:\Users\K\.codex\plugins\cache\babygear-risk-radar-marketplace\babygear-risk-radar\0.1.0+codex.local-20260614-142310`.
+  - `codex plugin list --json` reported `installed : True`, `enabled : True`, and source path `D:\KLab\workspace\2026-06-07-harness\plugins\babygear-risk-radar`.
+  - `pwsh -NoProfile -File .\scripts\validate-plugin.ps1` exited PASS with `MarketplacePath : ./plugins/babygear-risk-radar`.
+  - `pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1`, `pwsh -NoProfile -File .\scripts\Test-ContentSafety.ps1`, and `pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1` exited PASS/READY.
+  - Official plugin/skill validators passed after installing `PyYAML` only into `.codex-temp\validator-deps`; the temporary dependency path was removed after path-bounded cleanup.

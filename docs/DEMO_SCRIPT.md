@@ -20,7 +20,7 @@ Expected result:
 ```text
 Status          : PASS
 PluginName      : babygear-risk-radar
-MarketplacePath : ./
+MarketplacePath : ./plugins/babygear-risk-radar
 Screenshot      : ./assets/demo-screenshot.svg
 SkillPath       : skills/babygear-risk-radar/SKILL.md
 ```

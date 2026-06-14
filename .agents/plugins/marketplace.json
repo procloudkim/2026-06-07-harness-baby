@@ -8,7 +8,7 @@
       "name": "babygear-risk-radar",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugins/babygear-risk-radar"
       },
       "policy": {
         "installation": "AVAILABLE",

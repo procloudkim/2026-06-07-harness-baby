@@ -121,6 +121,11 @@ if (-not (Test-Path -LiteralPath $root)) {
 $requiredFiles = @(
     '.codex-plugin\plugin.json',
     'skills\babygear-risk-radar\SKILL.md',
+    'plugins\babygear-risk-radar\.codex-plugin\plugin.json',
+    'plugins\babygear-risk-radar\skills\babygear-risk-radar\SKILL.md',
+    'plugins\babygear-risk-radar\assets\demo-screenshot.svg',
+    'plugins\babygear-risk-radar\templates\babygear-mece-report-template.md',
+    'plugins\babygear-risk-radar\templates\parent-action-card-template.md',
     '.agents\plugins\marketplace.json',
     'assets\demo-screenshot.svg',
     'mockups\korean-parent-risk-radar.html',
@@ -240,8 +245,8 @@ if ($null -eq $entry) {
     throw "Marketplace entry missing: babygear-risk-radar"
 }
 
-if ($entry.source.source -ne 'local' -or $entry.source.path -ne './') {
-    throw "MarketplacePath must be ./"
+if ($entry.source.source -ne 'local' -or $entry.source.path -ne './plugins/babygear-risk-radar') {
+    throw "MarketplacePath must be ./plugins/babygear-risk-radar"
 }
 
 if ($entry.policy.installation -ne 'AVAILABLE' -or $entry.policy.authentication -ne 'ON_INSTALL') {

@@ -54,14 +54,14 @@ Codex CLI usage handoff: `docs/CODEX_CLI_USAGE.md`.
 
 ## Install From Local Marketplace
 
-The repository-scoped marketplace points to the root plugin path:
+The repository-scoped marketplace points to the installable plugin folder:
 
 ```json
 {
   "name": "babygear-risk-radar",
   "source": {
     "source": "local",
-    "path": "./"
+    "path": "./plugins/babygear-risk-radar"
   }
 }
 ```
@@ -147,7 +147,7 @@ pwsh -NoProfile -File .\plugins\parentpick-guard\tools\Invoke-ParentPickGuard.ps
 pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1
 ```
 
-The repo-local marketplace includes both `babygear-risk-radar` and `parentpick-guard`; ParentPick Guard is exposed from `./plugins/parentpick-guard`.
+The repo-local marketplace includes both `babygear-risk-radar` and `parentpick-guard`; BabyGear Risk Radar is exposed from `./plugins/babygear-risk-radar`, and ParentPick Guard is exposed from `./plugins/parentpick-guard`.
 
 Submission summary:
 

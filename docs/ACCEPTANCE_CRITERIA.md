@@ -4,7 +4,7 @@
 
 - [ ] `.codex-plugin/plugin.json` exists and parses as JSON.
 - [ ] `skills/babygear-risk-radar/SKILL.md` exists and has required YAML front matter.
-- [ ] `.agents/plugins/marketplace.json` exists and points `babygear-risk-radar` to `./`.
+- [ ] `.agents/plugins/marketplace.json` exists and points `babygear-risk-radar` to `./plugins/babygear-risk-radar`.
 - [ ] `assets/demo-screenshot.svg` exists and is referenced from README.
 - [ ] `examples/avent-pacifier-risk-brief.md` and `examples/sample-output.md` exist.
 - [ ] `scripts/validate-plugin.ps1` exists and passes.

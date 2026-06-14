@@ -56,7 +56,7 @@ The BabyGear skill now points Korean outputs to `docs\KOREAN_MAS_ROUNDS.md` for 
 
 ### ParentPick marketplace drift hardening
 
-The repository-local marketplace now includes `parentpick-guard` with source path `./plugins/parentpick-guard`, while preserving the existing `babygear-risk-radar` root plugin entry. The ParentPick verifier now fails when that marketplace entry is missing, so future drift is caught by the documented PowerShell validation command.
+The repository-local marketplace now includes `parentpick-guard` with source path `./plugins/parentpick-guard`, while `babygear-risk-radar` is exposed through the installable mirror at `./plugins/babygear-risk-radar`. The ParentPick verifier now fails when that marketplace entry is missing, so future drift is caught by the documented PowerShell validation command.
 
 ## 2026-06-14
 
@@ -125,3 +125,7 @@ ParentPick Guard now defines a separate ranking-channel feasibility gate in `doc
   - seller authenticity, return/AS path, and packaging evidence captured.
 - If any required gate is missing, ranking-based channel selection is deferred and evidence capture is treated as higher-priority action.
 - The source map and generated report must keep ranking/media signals labeled as supporting context, never as safety proof or final purchase authority.
+
+### G026 Codex CLI installable mirror
+
+`babygear-risk-radar` now has an installable mirror under `plugins\babygear-risk-radar`, while the canonical root submission files remain in place. The repo-local marketplace points at `./plugins/babygear-risk-radar` because the current Codex CLI discovers marketplace plugins from plugin folders under the marketplace root. The root package and installable mirror use the same cachebuster version so local reinstall visibly refreshes the TUI/CLI cache.

@@ -3,7 +3,7 @@
 ## Project Assumptions
 
 - The final Ralphthon target is `babygear-risk-radar-codex-plugin`.
-- The plugin itself lives at the repository root, so the repo-scoped marketplace entry points to `./`.
+- The canonical submission files remain at the repository root, and an installable mirror lives under `plugins/babygear-risk-radar` so the repo-scoped marketplace entry can point to `./plugins/babygear-risk-radar`.
 - Existing `plugins/parentpick-guard` work remains in Git history and as an adjacent regression surface, but the submission README and root plugin metadata should prioritize BabyGear Risk Radar.
 - The preferred public GitHub URL was `https://github.com/procloudkim/babygear-risk-radar-codex-plugin`.
 - Because GitHub CLI is not installed locally and the preferred repository does not exist, the actual pushed submission URL is `https://github.com/procloudkim/2026-06-07-harness-baby`.

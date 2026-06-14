@@ -30,7 +30,7 @@ function Invoke-GitText {
     Branch = Invoke-GitText -Arguments @('branch', '--show-current')
     HeadCommit = Invoke-GitText -Arguments @('rev-parse', '--short', 'HEAD')
     CommitCount = Invoke-GitText -Arguments @('rev-list', '--count', 'HEAD')
-    MarketplacePath = './'
+    MarketplacePath = './plugins/babygear-risk-radar'
     SkillPath = 'skills/babygear-risk-radar/SKILL.md'
     DemoScreenshot = 'assets/demo-screenshot.svg'
     KoreanMockPage = 'mockups/korean-parent-risk-radar.html'

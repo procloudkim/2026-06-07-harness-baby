@@ -1,6 +1,6 @@
 {
   "name": "babygear-risk-radar",
-  "version": "0.1.0",
+  "version": "0.1.0+codex.local-20260614-142310",
   "description": "A Codex plugin that helps parents and builders evaluate baby product safety claims with MECE evidence mapping, risk reasoning, alternatives, and MAS-style QA.",
   "author": {
     "name": "procloudkim",
