@@ -86,15 +86,29 @@ Produce these MECE sections:
 3. Evidence grade
 4. Source map
 5. Korean official source lanes, when applicable
-6. Source conflicts
-7. Trust Ledger
-8. Evidence completeness checklist
-9. Risk signals
-10. Unknowns
-11. Replacement or monitoring criteria
-12. Next smallest safe actions
+6. Purchase Decision Board (need/timing, price fairness, channel reliability, ranking signals, influencer/test signal interpretation)
+7. Source conflicts
+8. Trust Ledger
+9. Evidence completeness checklist
+10. Risk signals
+11. Unknowns
+12. Replacement or monitoring criteria
+13. Next smallest safe actions
 
 The Trust Ledger, product identity/batch/jurisdiction intake, and evidence completeness checklist are required report artifacts. If evidence is missing, show the gap rather than weakening the requirement.
+
+## Ranking Channel Rule
+
+Treat platform and social signals as demand/proxy context only:
+
+- `판매량순`, `추천순`, 검색 상위, 베스트셀러 페이지, 크리에이터/인플루언서 영상은 정량적 수요 신호이지 안전성, 리콜 적합성, 모델/배치 일치성의 증거가 아니다.
+- Do not use these channels to conclude "safe/unsafe", "must replace", or "must purchase".
+- A ranking or influencer input can be used only after official/product-id gates are satisfied:
+  - exact model/lot/jurisdiction are identified,
+  - official recall or safety-status lane checks are logged,
+  - seller authenticity and return/AS path are captured.
+- If any gate is unknown, route the parent to evidence capture first (photos, lot, seller page, recall lane check), and defer channel ranking as a candidate-prioritization step only.
+- If two candidates remain comparable after gate pass-through, channel-ranking can be used as a tie-break for price/availability convenience, never as a deciding safety condition.
 
 ## Local PowerShell Tool
 

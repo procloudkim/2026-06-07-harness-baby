@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-06-07T06:04:23.035Z",
-  "updatedAt": "2026-06-07T08:30:51.468Z",
+  "updatedAt": "2026-06-14T12:13:00.921Z",
   "briefPath": ".omo/ulw-loop/019ea05d-98cc-7791-9c1a-e47496d25491/brief.md",
   "goalsPath": ".omo/ulw-loop/019ea05d-98cc-7791-9c1a-e47496d25491/goals.json",
   "ledgerPath": ".omo/ulw-loop/019ea05d-98cc-7791-9c1a-e47496d25491/ledger.jsonl",
@@ -11,7 +11,7 @@
       "id": "G001-parentpick-guard-codex-plugin-mini-r",
       "title": "ParentPick Guard Codex Plugin mini-Ralphthon continuation. Deliver an...",
       "objective": "ParentPick Guard Codex Plugin mini-Ralphthon continuation. Deliver and continuously improve the Codex plugin in this repository without marking final completion until the user explicitly says to finish. Requirements: valid plugin under plugins/parentpick-guard with manifest, skill, local PowerShell tools, examples, templates, generated sample HTML, demo screenshot, README, .agents/plugins/marketplace.json, docs/FINAL_REPORT.md, docs/DEMO_SCRIPT.md, documented verification. Constraints: Windows 11, PowerShell 7 only, work only inside current repository, no Bash WSL Git Bash Linux shell syntax rm chmod sed awk grep make, no secrets/env credential reads, no registry/PATH/execution-policy/user-profile changes, no deploy/package publish/account/paid API, no crawling/login scraping/browser automation/Chrome extension, no affiliate links, no medical diagnoses, no unsupported real-product danger claims, real brand demo data only as public-source case notes, no direct git commits because outer PowerShell runner handles commits. Continue useful quality tasks such as UI/UX report polish, structural stability, agent-system accuracy, response quality, edge-case tests, verification evidence, and documentation consistency until explicit finish prompt.",
-      "status": "in_progress",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -43,14 +43,16 @@
       ],
       "attempt": 1,
       "createdAt": "2026-06-07T06:04:23.035Z",
-      "updatedAt": "2026-06-07T06:10:13.423Z",
-      "startedAt": "2026-06-07T06:04:31.753Z"
+      "updatedAt": "2026-06-14T12:12:09.867Z",
+      "startedAt": "2026-06-07T06:04:31.753Z",
+      "completedAt": "2026-06-14T12:12:09.867Z",
+      "evidence": "G001 criteria PASS (C001-C003) including evidence files .omo/ulw-loop/evidence/C001-happy-path.txt, C002-malformed-input.txt, C003-regression-consistency.txt; cleanup receipts complete; moving to next goal."
     },
     {
       "id": "G002",
       "title": "Hardening cycle: make evidence replay and malformed-input checks first-class",
       "objective": "Improve ParentPick Guard beyond the MVP by adding a repo-local PowerShell evidence replay/test harness, documenting the captured ULW evidence paths, and re-running the verifier. Keep work inside the repository, do not commit directly, and do not mark the aggregate goal complete until the user explicitly says to finish.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -82,14 +84,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T06:10:31.875Z",
-      "updatedAt": "2026-06-07T06:18:22.629Z",
-      "evidence": "All initial criteria C001-C003 are pass in ledger, and user instructed to continue useful quality/stability/agent-accuracy tasks instead of marking complete."
+      "updatedAt": "2026-06-14T12:12:19.219Z",
+      "evidence": "G002 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.219Z"
     },
     {
       "id": "G003",
       "title": "Hardening cycle: validate source links and structurally non-empty report lists",
       "objective": "Improve ParentPick Guard by preventing unsafe source-link schemes in generated HTML and rejecting required list fields that are present but contain no usable items. Add regression coverage and capture CLI evidence. Keep work inside the repository, do not commit directly, and do not mark the aggregate goal complete until the user explicitly says to finish.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -121,14 +124,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T06:28:08.423Z",
-      "updatedAt": "2026-06-07T06:33:29.429Z",
-      "evidence": "Third bounded independent review gate timed out after 60 seconds and was closed; local Test-ParentPickGuard.ps1 and Test-ParentPickGuardEvidence.ps1 remained PASS; direct inspection identified URL scheme and semantic list validation hardening opportunities."
+      "updatedAt": "2026-06-14T12:12:19.308Z",
+      "evidence": "G003 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.308Z"
     },
     {
       "id": "G004",
       "title": "Hardening cycle: expand evidence replay coverage across all PASS criteria",
       "objective": "Improve ParentPick Guard agent-system accuracy by expanding Test-ParentPickGuardEvidence.ps1 so it verifies the canonical PASS evidence files for G001, G002, and G003 rather than only the initial three files. Add CLI evidence and documentation. Keep work inside the repository, do not commit directly, and do not mark the aggregate goal complete until the user explicitly says to finish.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -160,14 +164,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T06:34:56.188Z",
-      "updatedAt": "2026-06-07T06:38:37.632Z",
-      "evidence": "After G003, all 9 criteria are PASS, but Test-ParentPickGuardEvidence.ps1 still reports CheckedEvidenceCount 3 and only replays C001/C002/C003."
+      "updatedAt": "2026-06-14T12:12:19.407Z",
+      "evidence": "G004 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.407Z"
     },
     {
       "id": "G005",
       "title": "Hardening cycle: verify and document the local PowerShell tool wrapper",
       "objective": "Improve ParentPick Guard by making tools/Invoke-ParentPickGuard.ps1 a first-class tested and documented entry point. Verify the wrapper can generate a report, propagates malformed input failures, and is referenced consistently in skill/demo docs. Keep work inside the repository, do not commit directly, and do not mark the aggregate goal complete until the user explicitly says to finish.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -199,14 +204,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T06:39:58.232Z",
-      "updatedAt": "2026-06-07T06:47:48.933Z",
-      "evidence": "The plugin includes tools/Invoke-ParentPickGuard.ps1, but the current verifier only parses it and the skill/demo flow primarily documents scripts/New-ParentPickReport.ps1."
+      "updatedAt": "2026-06-14T12:12:19.497Z",
+      "evidence": "G005 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.497Z"
     },
     {
       "id": "G006",
       "title": "Hardening cycle: expand evidence replay coverage to wrapper evidence",
       "objective": "Improve ParentPick Guard agent-system accuracy by expanding Test-ParentPickGuardEvidence.ps1 so it verifies canonical PASS evidence files through G005, including the wrapper happy path, wrapper malformed input propagation, and wrapper documentation regression evidence. Add CLI evidence and documentation. Keep work inside the repository, do not commit directly, and do not mark the aggregate goal complete until the user explicitly says to finish.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -238,14 +244,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T06:48:10.461Z",
-      "updatedAt": "2026-06-07T06:55:08.445Z",
-      "evidence": "All G005 criteria are PASS, but Test-ParentPickGuardEvidence.ps1 still checks 9 files from G001-G003 and does not replay G005 evidence."
+      "updatedAt": "2026-06-14T12:12:19.610Z",
+      "evidence": "G006 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.610Z"
     },
     {
       "id": "G007",
       "title": "Hardening cycle: reject blank source-map fields",
       "objective": "Add one narrow input-validation hardening: for each non-null source entry, require non-empty name, type, claim, and use before writing HTML, while preserving optional empty URL behavior and existing http/https URL validation. Update the verifier with a blank-source-name failure case and capture CLI evidence. Do not checkpoint completion because the aggregate objective explicitly says to continue useful quality work until the user says to finish.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -277,14 +284,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T06:55:50.838Z",
-      "updatedAt": "2026-06-07T07:04:42.020Z",
-      "evidence": "User instruction says not to mark completion and to add useful todos even when criteria are all checked. Current generator code uses Get-Field defaults such as Unnamed source and empty strings for source name/type/claim/use, so a malformed source row can still pass and render a low-quality source map."
+      "updatedAt": "2026-06-14T12:12:19.701Z",
+      "evidence": "G007 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.701Z"
     },
     {
       "id": "G008",
       "title": "Pivot submission to BabyGear Risk Radar root Codex plugin",
       "objective": "Convert the repository submission target to the root-level babygear-risk-radar-codex-plugin package requested by the user. Build a Codex CLI plugin named babygear-risk-radar at the repository root with .codex-plugin/plugin.json, skills/babygear-risk-radar/SKILL.md, repo marketplace pointing to ./, PowerShell validation, Markdown examples, SVG demo screenshot, README, reports, MAS-QA, and commit log. Preserve prior ParentPick Guard commits as history, do not add hooks/MCP/apps, do not claim medical certainty, and continue improving until the user explicitly stops.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -316,14 +324,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:06:40.256Z",
-      "updatedAt": "2026-06-07T07:22:46.139Z",
-      "evidence": "Newest user directive names babygear-risk-radar-codex-plugin as the target and states the submission is a Codex CLI plugin package, not an app. Official OpenAI Codex plugin docs confirm .codex-plugin/plugin.json is required and skills/assets are plugin-root components; hooks need user trust review, so excluding hooks is appropriate for this 90-minute package."
+      "updatedAt": "2026-06-14T12:12:19.799Z",
+      "evidence": "G008 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.799Z"
     },
     {
       "id": "G009",
       "title": "Authority source map and MAS debate hardening",
       "objective": "Improve BabyGear Risk Radar with official-source hierarchy, medical/safety caution protocol, and MAS odd/even debate rounds so parent-facing output is more trustworthy without making medical claims.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -355,14 +364,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:25:18.945Z",
-      "updatedAt": "2026-06-07T07:28:27.541Z",
-      "evidence": "User requested continued improvement after completion, including MAS debate rounds and authoritative medical/newborn-care information. Current validator passes, so next smallest safe move is documentation and skill hardening."
+      "updatedAt": "2026-06-14T12:12:19.896Z",
+      "evidence": "G009 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.896Z"
     },
     {
       "id": "G010",
       "title": "Operational readiness and submission checklist hardening",
       "objective": "Record PC-aware operating assumptions, bounded execution choices, final submission checklist, and reproducible summary commands so the Ralphthon package can be audited quickly on this Windows 11 machine.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -394,14 +404,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:29:48.609Z",
-      "updatedAt": "2026-06-07T07:32:14.930Z",
-      "evidence": "User asked to commit current branch-wise work and operate variably for current PC spec. Validation now passes, so the next smallest safe move is ops documentation and checklist hardening without new dependencies."
+      "updatedAt": "2026-06-14T12:12:19.990Z",
+      "evidence": "G010 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:19.990Z"
     },
     {
       "id": "G011",
       "title": "Demo screenshot UI evidence hardening",
       "objective": "Improve the static demo screenshot and validator checks so the submission visually communicates the plugin workflow clearly without becoming an app.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -433,14 +444,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:33:11.447Z",
-      "updatedAt": "2026-06-07T07:35:07.000Z",
-      "evidence": "User requested continued UI/UX quality improvements. Current package is a static Codex plugin, so the appropriate UI surface is the README/demo screenshot asset rather than a frontend app."
+      "updatedAt": "2026-06-14T12:12:20.079Z",
+      "evidence": "G011 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.079Z"
     },
     {
       "id": "G012",
       "title": "Root report template package hardening",
       "objective": "Add reusable BabyGear markdown templates for MECE reports and parent action cards, then enforce them with the validator so the plugin package includes templates as expected by the broader brief.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -472,14 +484,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:36:09.841Z",
-      "updatedAt": "2026-06-07T07:38:07.654Z",
-      "evidence": "Earlier repository requirements asked for templates in the plugin package. The BabyGear root package currently has examples and skill instructions, but no root templates directory."
+      "updatedAt": "2026-06-14T12:12:20.173Z",
+      "evidence": "G012 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.173Z"
     },
     {
       "id": "G013",
       "title": "Content safety and affiliate audit hardening",
       "objective": "Add a PowerShell content-safety audit that checks the BabyGear core package for affiliate links, unsupported specific-brand safety claims, and app/runtime drift.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -511,14 +524,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:39:06.127Z",
-      "updatedAt": "2026-06-07T07:41:29.866Z",
-      "evidence": "The brief prohibits affiliate links, medical certainty, unsupported real-product danger claims, and app-style scope drift. Validator currently checks files and secrets but not these content policy risks."
+      "updatedAt": "2026-06-14T12:12:20.252Z",
+      "evidence": "G013 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.252Z"
     },
     {
       "id": "G014",
       "title": "Korean quickstart and judge handoff",
       "objective": "Add a Korean quickstart handoff document for the BabyGear Risk Radar submission, with commands, GitHub URL, demo path, safety boundary, and gh fallback explained in Korean.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -550,14 +564,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:48:21.005Z",
-      "updatedAt": "2026-06-07T07:49:46.194Z",
-      "evidence": "The user is Korean and requested Ralphthon execution support. Current README is English-heavy; a Korean handoff improves usability without changing the plugin runtime."
+      "updatedAt": "2026-06-14T12:12:20.353Z",
+      "evidence": "G014 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.353Z"
     },
     {
       "id": "G015",
       "title": "Korean mock page with Philips Avent and Fisher-Price cases",
       "objective": "Use the BabyGear Risk Radar skill workflow to create a Korean static mock page covering Philips Avent issue case 1, user-provided YouTube case 2 as unverified media input, Philips Avent official monitor replacement context, and Fisher-Price official CPSC recall context.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -589,14 +604,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:53:36.116Z",
-      "updatedAt": "2026-06-07T07:56:37.955Z",
-      "evidence": "User requested actual plugin usage, a Korean mock page, Philips Avent case-1/case-2 with YouTube URL, and Fisher-Price-related content."
+      "updatedAt": "2026-06-14T12:12:20.446Z",
+      "evidence": "G015 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.446Z"
     },
     {
       "id": "G016",
       "title": "Korean plugin-run output example",
       "objective": "Add a Korean example output that demonstrates actual BabyGear Risk Radar skill usage over the Philips Avent case-1, YouTube case-2, Avent monitor context, and Fisher-Price CPSC recall context, with MECE sections and MAS-QA.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -628,14 +644,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T07:58:02.381Z",
-      "updatedAt": "2026-06-07T07:59:57.834Z",
-      "evidence": "The user asked for actual plugin usage and a Korean mock page. The static mock page exists; a Korean plugin-run output example will show the textual result Codex should produce when the skill is used."
+      "updatedAt": "2026-06-14T12:12:20.538Z",
+      "evidence": "G016 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.538Z"
     },
     {
       "id": "G017",
       "title": "Submission summary includes Korean demo assets",
       "objective": "Expose the Korean mock page and Korean plugin-run output paths in Show-SubmissionSummary.ps1 and validate them, so the latest demo assets are discoverable from one PowerShell command.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -667,14 +684,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T08:00:55.927Z",
-      "updatedAt": "2026-06-07T08:03:57.886Z",
-      "evidence": "G015 and G016 added Korean demo assets, but Show-SubmissionSummary.ps1 still lists only screenshot, skill, and validator paths."
+      "updatedAt": "2026-06-14T12:12:20.628Z",
+      "evidence": "G017 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.628Z"
     },
     {
       "id": "G018",
       "title": "Korean prompt packet generator for actual plugin use",
       "objective": "Add a local PowerShell tool that generates a Korean BabyGear Risk Radar prompt packet from the documented Philips Avent and Fisher-Price case contexts, plus a generated example prompt and validator checks, so judges can exercise the Codex plugin workflow without an app, crawler, external API, or browser automation.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -706,14 +724,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T08:06:20.735Z",
-      "updatedAt": "2026-06-07T08:09:54.194Z",
-      "evidence": "After G017, Show-SubmissionSummary exposes Korean mock/output assets, but there is no single PowerShell command that produces a ready-to-use Korean Codex prompt packet for actual plugin use."
+      "updatedAt": "2026-06-14T12:12:20.718Z",
+      "evidence": "G018 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.718Z"
     },
     {
       "id": "G019",
       "title": "Prompt packet parity validation",
       "objective": "Harden the Korean prompt packet generator by making validate-plugin.ps1 compare the generated prompt output with examples/korean-demo-prompt.md, plus negative fixture evidence for stale prompt detection, so the static example cannot drift from the local PowerShell tool.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -745,14 +764,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T08:13:44.632Z",
-      "updatedAt": "2026-06-07T08:15:21.870Z",
-      "evidence": "G018 added scripts/New-BabyGearDemoPrompt.ps1 and examples/korean-demo-prompt.md, but the validator only checks both contain expected text; it does not yet prove the checked-in example is exactly reproducible from the generator."
+      "updatedAt": "2026-06-14T12:12:20.805Z",
+      "evidence": "G019 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.805Z"
     },
     {
       "id": "G020",
       "title": "Korean MAS debate and official-source guardrails",
       "objective": "Strengthen the BabyGear Risk Radar Codex plugin by adding Korean MAS debate documentation and skill instructions that alternate visionary and critical rounds, prioritize official pediatric/regulatory sources, and keep Philips Avent, user-provided YouTube case input, and Fisher-Price examples framed as evidence-tiered decision support rather than medical certainty.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -784,14 +804,15 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T08:18:55.299Z",
-      "updatedAt": "2026-06-07T08:25:10.117Z",
-      "evidence": "User requested MAS devil's debate with odd visionary and even critical rounds, official newborn-care information, and continuing improvement after Korean plugin-use artifacts. Current plugin has Korean prompt/output/mock assets but the root skill and Korean handoff do not yet explicitly enforce alternating MAS rounds or official-source hierarchy in Korean."
+      "updatedAt": "2026-06-14T12:12:20.898Z",
+      "evidence": "G020 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.898Z"
     },
     {
       "id": "G021",
       "title": "Official source freshness log for Korean plugin demos",
       "objective": "Add a repository source freshness log that records the 2026-06-07 current-session verification of official Philips, CPSC, AAP, and CDC sources used by the Korean BabyGear MAS demos, expose the log in summary/README/Korean handoff, and enforce it with the root validator.",
-      "status": "pending",
+      "status": "complete",
       "successCriteria": [
         {
           "id": "C001",
@@ -823,10 +844,60 @@
       ],
       "attempt": 0,
       "createdAt": "2026-06-07T08:27:38.035Z",
-      "updatedAt": "2026-06-07T08:30:51.468Z",
-      "evidence": "G020 added Korean MAS source guardrails after current-session web verification, but the repository does not yet have a dedicated freshness log tying official source URLs, checked dates, and claim boundaries to the Korean demo artifacts."
+      "updatedAt": "2026-06-14T12:12:20.993Z",
+      "evidence": "G021 criteria PASS and captured in .omo/ulw-loop/evidence; continuing aggregate hardening trail.",
+      "completedAt": "2026-06-14T12:12:20.993Z"
+    },
+    {
+      "id": "G022",
+      "title": "One-command Codex CLI usage handoff",
+      "objective": "Add a PowerShell usage handoff for the BabyGear Risk Radar plugin that shows judges how to validate the package, generate the Korean demo prompt packet, locate the local marketplace, and paste the prompt into Codex CLI with the plugin enabled, without running a crawler, app server, external API, or assuming GitHub CLI.",
+      "status": "complete",
+      "successCriteria": [
+        {
+          "id": "C001",
+          "scenario": "CLI channel: run pwsh -NoProfile -File .\\\\scripts\\\\Show-CodexPluginUse.ps1 and capture stdout/stderr/exit to .omo\\\\ulw-loop\\\\evidence\\\\G022-C001-handoff.txt. PASS iff exit code is 0, Status is READY, and output contains PluginName = babygear-risk-radar, CodexCliUsagePath, CodexWorkflowCommands, CodexPromptPasteHint, NoAppServerRequired, NoCrawlerRequired, and NoExternalApiRequired=true.",
+          "userModel": "happy",
+          "expectedEvidence": ".omo\\\\ulw-loop\\\\evidence\\\\G022-C001-handoff.txt with cleanup receipt: no spawned process, no tmux session, no temp dir.",
+          "capturedEvidence": ".omo/ulw-loop/evidence/G022-C001-handoff.txt contains Status READY, PluginName=babygear-risk-radar, CodexCliUsagePath, CodexWorkflowCommands, CodexPromptPasteHint, NoAppServerRequired=True, NoCrawlerRequired=True, NoExternalApiRequired=True; exit:0 | cleanup: no spawned process; no tmux session; no temp dir; close_agent g022_c001",
+          "status": "pass",
+          "capturedAt": "2026-06-14T12:09:27.897Z"
+        },
+        {
+          "id": "C002",
+          "scenario": "CLI channel: run pwsh -NoProfile -File .\\\\scripts\\\\Show-CodexPluginUse.ps1 -RootPath .\\\\.tmp\\\\does-not-exist from repo root and capture stderr/exit to .omo\\\\ulw-loop\\\\evidence\\\\G022-C002-rootpath-missing.txt. PASS iff exit is nonzero and output contains Repo root not found: .\\\\.tmp\\\\does-not-exist (or equivalent) and no output files are written in .\\.codex-temp.",
+          "userModel": "edge",
+          "expectedEvidence": ".omo\\\\ulw-loop\\\\evidence\\\\G022-C002-rootpath-missing.txt with cleanup receipt: no spawned process, no tmux session, no temp dir.",
+          "capturedEvidence": ".omo/ulw-loop/evidence/G022-C002-rootpath-missing.txt contains Exception: Repo root not found: .\\.tmp\\\\does-not-exist | cleanup: no spawned process; no tmux session; no temp dir.",
+          "status": "pass",
+          "capturedAt": "2026-06-14T12:09:33.258Z"
+        },
+        {
+          "id": "C003",
+          "scenario": "CLI channel: run pwsh -NoProfile -File .\\\\scripts\\\\validate-plugin.ps1 and pwsh -NoProfile -File .\\\\scripts\\\\Show-SubmissionSummary.ps1 from repo root, then capture outputs to .omo\\\\ulw-loop\\\\evidence\\\\G022-C003-handoff-regression.txt. PASS iff both commands exit 0 and validator output contains docs/CODEX_CLI_USAGE.md, while Show-SubmissionSummary output continues to include CodexCliUsage, UsageHandoffCommand, and Korean mock/prompt assets.",
+          "userModel": "regression",
+          "expectedEvidence": ".omo\\\\ulw-loop\\\\evidence\\\\G022-C003-handoff-regression.txt with cleanup receipt: no spawned process, no tmux session, no temp dir.",
+          "capturedEvidence": ".omo/ulw-loop/evidence/G022-C003-handoff-regression.txt contains validate-script PASS and includes docs/CODEX_CLI_USAGE.md; Show-SubmissionSummary output includes CodexCliUsage, UsageHandoffCommand, Korean mock/prompt assets | cleanup: no spawned process; no tmux session; no temp dir; close_agent g022_c003",
+          "status": "pass",
+          "capturedAt": "2026-06-14T12:09:38.380Z"
+        }
+      ],
+      "attempt": 0,
+      "createdAt": "2026-06-07T08:32:54.575Z",
+      "updatedAt": "2026-06-14T12:13:00.921Z",
+      "evidence": "G022 criteria PASS with captured evidence in G022-C001/02/03, passing final quality gate evidence at .omo/ulw-loop/evidence/G022-final-quality-verification.txt",
+      "completedAt": "2026-06-14T12:13:00.921Z"
     }
   ],
   "codexObjective": "Complete the durable ulw-loop plan in .omo/ulw-loop/019ea05d-98cc-7791-9c1a-e47496d25491/goals.json, including later accepted/appended stories, under the original brief constraints; use .omo/ulw-loop/019ea05d-98cc-7791-9c1a-e47496d25491/ledger.jsonl as the audit trail.",
-  "activeGoalId": "G001-parentpick-guard-codex-plugin-mini-r"
+  "aggregateCompletion": {
+    "status": "complete",
+    "completedAt": "2026-06-14T12:13:00.921Z",
+    "evidence": "G022 criteria PASS with captured evidence in G022-C001/02/03, passing final quality gate evidence at .omo/ulw-loop/evidence/G022-final-quality-verification.txt",
+    "codexGoal": {
+      "objective": "Complete the durable ulw-loop plan in .omo/ulw-loop/019ea05d-98cc-7791-9c1a-e47496d25491/goals.json, including later accepted/appended stories, under the original brief constraints; use .omo/ulw-loop/019ea05d-98cc-7791-9c1a-e47496d25491/ledger.jsonl as the audit trail.",
+      "threadId": "019ec505-e298-7180-896c-4c7b704effdf",
+      "status": "complete"
+    }
+  }
 }

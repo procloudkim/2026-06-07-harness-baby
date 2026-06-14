@@ -169,6 +169,29 @@
     </section>
 
     <section>
+      <h2>Purchase Decision Board</h2>
+      <p class="muted">This board separates timing need, price reasonableness, channel reliability, ranking signals, and influencer/test signals from safety proof. It guides next action, not product verdicts.</p>
+      <p><strong>Decision mode:</strong> {{DecisionMode}}</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Status</th>
+              <th>Finding</th>
+              <th>Evidence / confidence</th>
+              <th>Unknowns / parent action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{PurchaseDecisionBoardRows}}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Marketplace ranking and social/reviewer signals are treated as context only until matched official or traceability sources are verified for this exact model, batch, and purchase context.</p>
+    </section>
+
+    <section>
       <h2>Trust Ledger</h2>
       <p class="muted">Each row separates what the evidence proves from what it cannot prove.</p>
       <div class="table-wrap">

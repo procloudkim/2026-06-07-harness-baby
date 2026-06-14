@@ -29,6 +29,10 @@ Use this compact template at the end of a BabyGear Risk Radar report.
 - `[Cleaning, replacement schedule, and deterioration checks.]`
 - `[Recall history and official guidance in the purchase jurisdiction.]`
 - `[Evidence completeness: exact identity, batch, jurisdiction, source lane, and conflict resolution status. Do not treat this as a safety score.]`
+- `[Need/timing fit: is this item needed now for this child and context?]`
+- `[Price fairness: unit price, replacement path, return policy, and exchange policy per verified channel.]`
+- `[Channel reliability: marketplace path, seller authenticity, and support channel integrity.]`
+- `[Ranking-page feasibility: if using 판매량순/추천순/리뷰 지표, apply only after model/lot/jurisdiction identity and official-source checks are complete; use ranking as a secondary tiebreak.]`
 
 ## Escalate If
 

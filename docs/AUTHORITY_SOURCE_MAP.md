@@ -11,7 +11,7 @@ This file records the official-source hierarchy used by the BabyGear Risk Radar 
 | 3 | U.S. food-contact or environmental health agency | BPA and chemical-exposure context, separated from pacifier-specific proof. | FDA BPA food-contact page, NIEHS BPA page. |
 | 4 | Manufacturer primary material | Brand claims, certificates, batch explanations, product support statements. | Manufacturer FAQ, test response, batch-specific documentation. |
 | 5 | Independent consumer test or lab report | Signal for further investigation, only as strong as methods and batch traceability. | dTest-style consumer testing, if the primary report is available. |
-| 6 | Journalism, retail, forum, influencer, anecdote | Context and parent concern intake; never enough alone for a safety conclusion. | News articles and parent observations. |
+| 6 | Journalism, retail, forum, influencer, anecdote, ranking metrics, sales order, or social proof | Context and parent concern intake; never enough alone for safety conclusions, channel decisions, or product-level replacement decisions. | News articles, parent observations, ranking snapshots, and channel anecdotes. |
 
 ## Trust Ledger Contract
 
@@ -76,6 +76,8 @@ Manufacturer notices are useful for remedies and batch-specific support, but the
 | Food Safety Korea recall/sales-suspension | https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_grp=MENU_NEW02&menu_no=4408 | Use for Korean food, formula, baby-food, and food-related recall/sales-suspension checks when a product can be matched. |
 | MFDS food recall open-data API information | https://www.foodsafetykorea.go.kr/api/openApiInfo.do?menu_grp=MENU_GRP31&menu_no=661&show_cnt=10&start_idx=1&svc_no=I0490&svc_type_cd=API_TYPE06 | Use only when an official API/dataset lookup is explicitly performed and logged; static docs do not count as a returned API record. |
 | Imported Food Information Maru | https://impfood.mfds.go.kr/ | Use for imported food/formula, import record, importer, and imported-food recall context. |
+| Platform ranking and sales metadata | https://www.coupang.com/np/bestseller · https://join.shopping.naver.com/faq/list.nhn?catgCd=H00015 | Treat as a demand or promotion signal only; ranking and sales order are not safety, recall, or fit proof for this model, batch, and child context. |
+| Creator channels and social test narratives | https://www.youtube.com/ | Use creator channels only as communication or practical-method lenses unless linked primary reports and batch-matched methods are provided. |
 
 ## Decision Rules
 
@@ -89,6 +91,16 @@ Manufacturer notices are useful for remedies and batch-specific support, but the
 - If the report is based on static repository docs, say it is not a live recall lookup and requires active-session official-source verification for current/latest claims.
 - If a YouTube channel, expert channel, or persona is used, treat it as a reasoning lens only and never as factual authority for safety, recall, certification, or medical status.
 - If evidence completeness is partial or insufficient, show the missing checks and parent actions instead of assigning a safety score.
+
+## Purchase Decision Signal Ladder
+
+For purchase timing questions, use this order:
+
+1. Need/timing fit: whether the child and household context actually requires this item now.
+2. Safety boundary: exact model, batch, recall status, manufacturer/official status checks.
+3. Channel reliability: who sold the item, what return/AS path exists, and whether packaging/authenticity can be verified.
+4. Price fairness: compare by unit price, replacement cost, and value signals only after steps 1-3 are bounded.
+5. Ranking and social signals: treat as optional context to shortlist candidates, not as evidence for safety or correctness.
 
 ## Non-Claims
 

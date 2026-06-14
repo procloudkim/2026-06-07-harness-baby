@@ -91,3 +91,37 @@ The repository now treats OMO session state as local runtime material unless a s
 A follow-up hygiene adjustment makes the Codex CLI handoff assets (`docs/CODEX_CLI_USAGE.md`, `scripts/Show-CodexPluginUse.ps1`, and `scripts/Assert-WorktreePolicy.ps1`) visible in the tracked worktree, while the local dynamic note `docs/REPO_SYSTEMIZATION.md` is now intentionally ignored. With this split, `Assert-WorktreePolicy.ps1` no longer fails on temporary untracked notes and focuses its blocker signal on actual tracked work deltas.
 
 In the G022 cleanup pass, the strict gate was updated again to allow ULW evidence transcripts as local process artifacts. Added untracked allowlist entries for `.omo/ulw-loop/evidence/` and `.omo/ulw-loop/*/evidence/*` so transient QA evidence for final verification does not block dirty-worktree checks.
+
+### G023 Purchase Decision Board integration
+
+ParentPick Guard reports now include a `purchaseDecisionBoard` JSON object and a corresponding report section that records:
+
+- need/timing fit,
+- price fairness,
+- channel reliability,
+- ranking signal interpretation,
+- influencer/test signal interpretation.
+
+The board is treated as a decision-support layer. It must route direct purchase actions only after safety evidence gates (product identity, recall, and official-source checks) are bounded per model, lot, and jurisdiction.
+
+### G024 Purchase Decision Board parity hardening
+
+ParentPick Guard now enforces `purchaseDecisionBoard` end-to-end:
+
+- `New-ParentPickReport.ps1` validates `purchaseDecisionBoard` and all five sub-dimensions (`needTiming`, `priceFairness`, `channelReliability`, `rankingSignals`, `influencerTestSignals`) before generation.
+- `Test-ParentPickGuard.ps1` adds missing-field failures for the board (absence and blank mode) and checks sample parity to include the new `Purchase Decision Board` report section.
+- `docs/DEMO_SCRIPT.md` includes the board in the ParentPick demo output-shape expectation.
+
+This closes the parity gap where generation accepted board input but test coverage did not explicitly lock the output and malformed-board cases.
+
+### G025 Ranking-channel decision gate for purchase prioritization
+
+ParentPick Guard now defines a separate ranking-channel feasibility gate in `docs/RANKING_CHANNEL_DECISION_ARTIFACT.md`:
+
+- Ranking metrics, sales order, "쿠팡 추천순/판매량순", and influencer/video channels are demand/context signals only.
+- A parent may use them for shortlisting **only after** required gates pass:
+  - exact model/lot/jurisdiction identified,
+  - official recall/safety lane status logged,
+  - seller authenticity, return/AS path, and packaging evidence captured.
+- If any required gate is missing, ranking-based channel selection is deferred and evidence capture is treated as higher-priority action.
+- The source map and generated report must keep ranking/media signals labeled as supporting context, never as safety proof or final purchase authority.

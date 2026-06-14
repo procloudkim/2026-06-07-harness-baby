@@ -199,6 +199,7 @@ if ($reportHtml.Contains('Unnamed source')) {
 $expectedFragments = @(
     'ParentPick Guard',
     'Public-source case boundary',
+    'Purchase Decision Board',
     'Product Identity Intake',
     'Trust Ledger',
     'Korean Official Source Lanes',
@@ -252,6 +253,7 @@ $expectedToolFragments = @(
     'Trust Ledger',
     'Korean Official Source Lanes',
     'Evidence Completeness',
+    'Purchase Decision Board',
     'Source Map',
     'Decision Criteria'
 )
@@ -371,6 +373,16 @@ Invoke-ExpectedGeneratorFailure `
     -CaseName 'missing-evidence-completeness-checks' `
     -Mutate { param($Data) $Data.evidenceCompleteness.PSObject.Properties.Remove('checks') } `
     -ExpectedMessage 'Input JSON is missing required field: evidenceCompleteness.checks'
+
+Invoke-ExpectedGeneratorFailure `
+    -CaseName 'missing-purchase-decision-board' `
+    -Mutate { param($Data) $Data.PSObject.Properties.Remove('purchaseDecisionBoard') } `
+    -ExpectedMessage 'Input JSON is missing required field: purchaseDecisionBoard'
+
+Invoke-ExpectedGeneratorFailure `
+    -CaseName 'blank-purchase-decision-mode' `
+    -Mutate { param($Data) $Data.purchaseDecisionBoard.decisionMode = '   ' } `
+    -ExpectedMessage 'Input JSON field must be a non-empty string: purchaseDecisionBoard.decisionMode'
 
 try {
     $outsideOutput = Join-Path $repoRoot '..\parentpick-guard-outside-write-test.html'

@@ -390,6 +390,67 @@ function New-TrustLedgerRows {
     return $rows -join [Environment]::NewLine
 }
 
+function Assert-PurchaseDecisionBoard {
+    param([Parameter(Mandatory)][object] $Report)
+
+    $board = Assert-RequiredObjectField -Object $Report -Name 'purchaseDecisionBoard'
+    Assert-RequiredTextField -Object $board -Name 'decisionMode' -Path 'purchaseDecisionBoard.decisionMode'
+
+    $dimensions = @(
+        'needTiming',
+        'priceFairness',
+        'channelReliability',
+        'rankingSignals',
+        'influencerTestSignals'
+    )
+
+    $requiredDimensionFields = @('status', 'finding', 'evidenceSourceType', 'confidence', 'unknowns', 'parentAction')
+
+    for ($dimensionIndex = 0; $dimensionIndex -lt $dimensions.Count; $dimensionIndex++) {
+        $dimensionName = $dimensions[$dimensionIndex]
+        $dimension = Assert-ObjectValue -Value $board.$dimensionName -Path "purchaseDecisionBoard.$dimensionName"
+
+        foreach ($field in $requiredDimensionFields) {
+            Assert-RequiredTextField -Object $dimension -Name $field -Path "purchaseDecisionBoard.$dimensionName.$field"
+        }
+    }
+}
+
+function New-PurchaseDecisionBoardRows {
+    param([Parameter(Mandatory)][object] $Board)
+
+    $labels = [ordered] @{
+        'needTiming' = 'Need / timing fit'
+        'priceFairness' = 'Price fairness and value'
+        'channelReliability' = 'Channel reliability'
+        'rankingSignals' = 'Marketplace ranking signals'
+        'influencerTestSignals' = 'Influencer / test signals'
+    }
+
+    $rows = foreach ($dimension in $labels.Keys) {
+        $dimensionData = $Board.$dimension
+        $dimensionLabel = ConvertTo-HtmlText $labels[$dimension]
+        $status = ConvertTo-HtmlText (Get-Field $dimensionData 'status')
+        $finding = ConvertTo-HtmlText (Get-Field $dimensionData 'finding')
+        $evidenceSourceType = ConvertTo-HtmlText (Get-Field $dimensionData 'evidenceSourceType')
+        $confidence = ConvertTo-HtmlText (Get-Field $dimensionData 'confidence')
+        $unknowns = ConvertTo-HtmlText (Get-Field $dimensionData 'unknowns')
+        $parentAction = ConvertTo-HtmlText (Get-Field $dimensionData 'parentAction')
+
+        @"
+<tr>
+  <td><strong>$dimensionLabel</strong></td>
+  <td>$status</td>
+  <td>$finding</td>
+  <td>$evidenceSourceType<br><strong>Confidence:</strong> $confidence</td>
+  <td><strong>Unknowns:</strong> $unknowns<br><strong>Parent action:</strong> $parentAction</td>
+</tr>
+"@
+    }
+
+    return $rows -join [Environment]::NewLine
+}
+
 function New-KoreanSourceLaneRows {
     param([Parameter(Mandatory)][object] $Lanes)
 
@@ -543,6 +604,7 @@ Assert-ProductIdentity -Report $report
 Assert-TrustLedger -Report $report
 Assert-KoreanSourceLanes -Report $report
 Assert-EvidenceCompleteness -Report $report
+Assert-PurchaseDecisionBoard -Report $report
 Assert-SourceTextFields -Sources $report.sources
 Assert-SourceUrls -Sources $report.sources
 
@@ -562,10 +624,12 @@ $tokens = [ordered] @{
     '{{ProductCategory}}' = ConvertTo-HtmlText (Get-Field $report 'productCategory' 'Baby product')
     '{{InfantStage}}' = ConvertTo-HtmlText (Get-Field $report 'infantStage' 'Infant care')
     '{{DecisionNeed}}' = ConvertTo-HtmlText (Get-Field $report 'decisionNeed')
+    '{{DecisionMode}}' = ConvertTo-HtmlText (Get-Field $report.purchaseDecisionBoard 'decisionMode' 'Decision support required')
     '{{ClaimBoundary}}' = ConvertTo-HtmlText (Get-Field $report 'claimBoundary' 'Public-source case note only.')
     '{{SummaryList}}' = ConvertTo-HtmlList $report.summary
     '{{ProductIdentityRows}}' = New-ProductIdentityRows $report.productIdentity
     '{{TrustLedgerRows}}' = New-TrustLedgerRows $report.trustLedger
+    '{{PurchaseDecisionBoardRows}}' = New-PurchaseDecisionBoardRows $report.purchaseDecisionBoard
     '{{KoreanSourceLaneRows}}' = New-KoreanSourceLaneRows $report.koreanSourceLanes
     '{{EvidenceCompletenessBlock}}' = New-EvidenceCompletenessBlock $report.evidenceCompleteness
     '{{SourceRows}}' = New-SourceRows $report.sources

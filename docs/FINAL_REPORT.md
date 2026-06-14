@@ -16,6 +16,7 @@ This compatibility copy exists because the initial Ralphthon checklist requested
 - Korean MAS debate and source guardrails: `docs/KOREAN_MAS_ROUNDS.md`
 - Source freshness log: `docs/SOURCE_FRESHNESS_LOG.md`
 - Codex CLI usage handoff: `docs/CODEX_CLI_USAGE.md`
+- Ranking-channel decision artifact: `docs/RANKING_CHANNEL_DECISION_ARTIFACT.md`
 - Trust Ledger workflow: Product Identity Intake, Korean Official Source Lanes, Evidence Completeness, and expert channels are lens-only.
 
 ## Status

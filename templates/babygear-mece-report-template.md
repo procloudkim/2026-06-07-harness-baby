@@ -76,6 +76,15 @@ Use this section when the product, purchase, recall question, or parent context 
 | Tier 4 | `[manufacturer primary source]` | `[claim]` | `[action]` |
 | Tier 5 | `[test / journalism / anecdote]` | `[claim]` | `[action]` |
 
+## Ranking and Channel Feasibility Gate
+
+- Use platform ranking (판매량순/추천순), storefront ranking metadata, and influencer content only as **demand/context input**.
+- Required before using these signals for shortlisting:
+  - Exact model/SKU and batch/lot boundary.
+  - Jurisdiction, recall/safety lane status, and certification status checks.
+  - Seller channel authenticity and support/return path.
+- If any required gate is unknown, state: "defer ranking-channel-based purchase prioritization until official checks are complete."
+
 ## Trust Ledger
 
 | Claim Type | Evidence Item | Source Tier | Source Lane | What It Proves | What It Cannot Prove | Time Validity | Batch Applicability | Jurisdiction Fit | Conflict Edges | Parent Action Impact |

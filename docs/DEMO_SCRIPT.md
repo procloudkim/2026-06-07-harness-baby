@@ -7,6 +7,7 @@ Show that BabyGear Risk Radar is a Codex CLI plugin package, not an app, and tha
 The demo surface is the static README screenshot and sample prompt. No app server, deployment, browser automation, or external API is required.
 
 The current demo must also show the Trust Ledger workflow: Product Identity Intake, Korean Official Source Lanes, Evidence Completeness, and the boundary that expert channels are lens-only. Real-brand examples are framed only as public-source case notes, not safe/dangerous product verdicts.
+Ranking-channel feasibility is documented in `docs/RANKING_CHANNEL_DECISION_ARTIFACT.md`.
 
 ## Local Validation
 
@@ -43,7 +44,9 @@ A parent trusted a well-known pacifier brand because the product was marketed as
 - Korean Official Source Lanes, including SafetyKorea/KATS/KC and Food Safety Korea/MFDS.
 - Evidence tier table.
 - Evidence Completeness checklist/status, not a numeric safety score.
+- Purchase Decision Board for need/timing, price fairness, channel reliability, ranking signal, and influencer/test signal interpretation.
 - Safety and regulatory risk matrix.
+- Ranking-channel feasibility decision (gating for 판매량순/추천순/리뷰/인플루언서 signals).
 - Brand-claim skepticism review.
 - Alternative selection criteria.
 - MAS debate and MAS-QA checklist.

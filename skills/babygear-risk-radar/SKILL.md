@@ -120,7 +120,9 @@ Produce these sections in order:
    - Pause and replace.
    - Seek official confirmation.
    - Consult pediatrician, clinician, regulator, or recall portal.
-12. `MAS Debate`
+12. `Purchase Decision Board`
+   - Compare need/timing, price reasonableness, purchase channel reliability, and ranking/influencer signal interpretation by explicit evidence strength.
+13. `MAS Debate`
    - Use odd/even round discipline when the user asks for deeper MAS reasoning:
      - Odd rounds are visionary: parent value, product clarity, and practical decision flow.
      - Even rounds are critical: overclaiming, source gaps, legal/medical boundaries, and false certainty.
@@ -133,16 +135,16 @@ Produce these sections in order:
      - Product Safety Investigator.
      - Brand Claim Skeptic.
      - Evidence QA Lead.
-13. `MAS-QA Checklist`
+14. `MAS-QA Checklist`
     - Citation gaps.
     - Overclaiming check.
     - Medical-advice boundary.
     - Manufacturer-vs-independent conflict visibility.
     - Alternative criteria completeness.
     - Parent action clarity.
-14. `Final Parent Action Card`
+15. `Final Parent Action Card`
     - A short, practical card with "Do now," "Check next," and "Escalate if" bullets.
-15. `Uncertainty and Citation Gaps`
+16. `Uncertainty and Citation Gaps`
     - State what is unknown and what source would resolve it.
 
 ## Template Use

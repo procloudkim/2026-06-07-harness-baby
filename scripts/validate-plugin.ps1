@@ -147,6 +147,7 @@ $requiredFiles = @(
     'docs\FINAL_REPORT.md',
     'docs\DEMO_SCRIPT.md',
     'docs\AUTHORITY_SOURCE_MAP.md',
+    'docs\RANKING_CHANNEL_DECISION_ARTIFACT.md',
     'docs\KOREAN_MAS_ROUNDS.md',
     'docs\MAS_ROUNDS.md',
     'docs\SOURCE_FRESHNESS_LOG.md',
@@ -271,6 +272,7 @@ $demoScript = Get-Content -LiteralPath (Join-Path $root 'docs\DEMO_SCRIPT.md') -
 Assert-TextContains -Text $demoScript -Needle 'static README screenshot and sample prompt' -Label 'DEMO_SCRIPT'
 Assert-TextContains -Text $demoScript -Needle 'No app server, deployment, browser automation, or external API is required.' -Label 'DEMO_SCRIPT'
 Assert-TrustWorkflowTerms -Text $demoScript -Label 'DEMO_SCRIPT T3 workflow'
+Assert-TextContains -Text $demoScript -Needle 'docs/RANKING_CHANNEL_DECISION_ARTIFACT.md' -Label 'DEMO_SCRIPT'
 
 $koreanMockPage = Get-Content -LiteralPath (Join-Path $root 'mockups\korean-parent-risk-radar.html') -Raw
 foreach ($needle in @(
@@ -427,6 +429,11 @@ Assert-TextContains -Text $docsFinalReport -Needle 'docs/CODEX_CLI_USAGE.md' -La
 Assert-TextContains -Text $docsFinalReport -Needle 'pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1' -Label 'docs FINAL_REPORT'
 Assert-TrustWorkflowTerms -Text $docsFinalReport -Label 'docs FINAL_REPORT T3 workflow'
 
+$rankingArtifact = Get-Content -LiteralPath (Join-Path $root 'docs\RANKING_CHANNEL_DECISION_ARTIFACT.md') -Raw
+Assert-TextContains -Text $rankingArtifact -Needle 'Hard Rule' -Label 'Ranking channel artifact'
+Assert-TextContains -Text $rankingArtifact -Needle 'Minimum gates before using ranking channels' -Label 'Ranking channel artifact'
+Assert-TextContains -Text $rankingArtifact -Needle 'deprioritized context' -Label 'Ranking channel artifact'
+
 $masQa = Get-Content -LiteralPath (Join-Path $root 'reports\MAS_QA_REPORT.md') -Raw
 Assert-TextContains -Text $masQa -Needle 'MAS-QA Result: PASS' -Label 'MAS_QA_REPORT'
 
@@ -566,6 +573,17 @@ if (@($parentPickExample.evidenceCompleteness.checks).Count -lt 1) {
     throw 'ParentPick sample must include evidence completeness checks.'
 }
 
+if ($null -eq $parentPickExample.PSObject.Properties['purchaseDecisionBoard']) {
+    throw 'ParentPick sample is missing required decision board.'
+}
+
+$purchaseDecisionDimensions = @('needTiming', 'priceFairness', 'channelReliability', 'rankingSignals', 'influencerTestSignals')
+foreach ($dimension in $purchaseDecisionDimensions) {
+    if ($null -eq $parentPickExample.purchaseDecisionBoard.PSObject.Properties[$dimension]) {
+        throw "ParentPick sample is missing required purchaseDecisionBoard dimension: $dimension"
+    }
+}
+
 $parentPickLaneIds = @($parentPickExample.koreanSourceLanes | ForEach-Object { [string] $_.laneId })
 foreach ($laneId in @('safetykorea-kc', 'mfds-food-recall', 'mfds-open-data')) {
     if ($laneId -notin $parentPickLaneIds) {
@@ -586,6 +604,7 @@ foreach ($needle in @(
     'not a numeric safety score',
     'Expert Channel Governance',
     'Public-source case boundary',
+    'Purchase Decision Board',
     'Lens only, not factual evidence'
 )) {
     Assert-TextContains -Text $parentPickGeneratedHtml -Needle $needle -Label 'ParentPick generated sample T3 workflow'

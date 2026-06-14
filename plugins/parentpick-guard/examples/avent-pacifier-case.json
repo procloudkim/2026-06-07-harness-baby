@@ -125,6 +125,49 @@
       "parentAction": "Use manufacturer instructions for practical handling, then compare with official regulator lanes if conflict appears."
     }
   ],
+  "purchaseDecisionBoard": {
+    "decisionMode": "Verify official status first, then choose alternatives only with criteria that survive a low-uncertainty check.",
+    "needTiming": {
+      "status": "Needs confirmation",
+      "finding": "The parent already has the product in active use and is asking whether to keep, replace, or wait. That is a real-time usage-need question.",
+      "evidenceSourceType": "Use-context input + official guidance",
+      "confidence": "High for urgency, low for safety-coverage",
+      "unknowns": "Whether the child's current use exceeds the intended age/stage and whether immediate replacement risk reduction is needed.",
+      "parentAction": "Record actual daily usage scenarios (sleep, feeding, outdoor use) and confirm contraindicated usages before any purchase switch."
+    },
+    "priceFairness": {
+      "status": "Uncertain",
+      "finding": "Retail price appears to reflect a premium for trusted brand name, but brand trust is not evidence of product-specific safety.",
+      "evidenceSourceType": "Retail context + package history",
+      "confidence": "Low",
+      "unknowns": "Exact discount depth, bundle terms, return policy, and replacement pricing.",
+      "parentAction": "Keep receipts and compare minimum viable alternatives by safety-boundary fields first (material, age-fit, cleaning burden), then by price band."
+    },
+    "channelReliability": {
+      "status": "Needs verification",
+      "finding": "Marketplace reliability can vary by seller and fulfillment path, while recall or warning actions can be missed in cross-market secondary channels.",
+      "evidenceSourceType": "Seller-channel intake",
+      "confidence": "Medium",
+      "unknowns": "Whether the purchase path is genuine marketplace fulfillment or third-party gray-channel stock.",
+      "parentAction": "Verify seller channel, return/AS terms, and packaging authenticity markers before deciding to repurchase there."
+    },
+    "rankingSignals": {
+      "status": "Context-only",
+      "finding": "Sales ranking can indicate demand or ad spend, not direct suitability for this child, batch, or jurisdiction.",
+      "evidenceSourceType": "Platform-ranking metadata",
+      "confidence": "Low",
+      "unknowns": "How much ranking is driven by ads, recommendations, or short-term events.",
+      "parentAction": "Use ranking only as a triage signal to shortlist candidates, then verify each candidate through evidence gates."
+    },
+    "influencerTestSignals": {
+      "status": "Context-only",
+      "finding": "Creator or experiment narratives can provide practical checks, but are not a safety or recall boundary unless supported by primary evidence.",
+      "evidenceSourceType": "Persona input + user-provided media context",
+      "confidence": "Low",
+      "unknowns": "Whether the content used method-level details (samples, batch IDs, blind comparison criteria, test protocol).",
+      "parentAction": "Accept only methodology clarity, not conclusion-only media clips, as input to parent-check planning."
+    }
+  },
   "evidenceCompleteness": {
     "status": "Incomplete static demo: enough for a source-conflict report, not enough for a product verdict",
     "checkedAt": "2026-06-07 static sample generation; no live lookup performed in this artifact",
@@ -335,7 +378,9 @@
     "Replace immediately if an official recall, product breakage, choking hazard, or clinician/regulator instruction applies.",
     "Replace for confidence if source conflict creates unacceptable caregiver anxiety and a suitable alternative is available.",
     "Monitor and verify if there is no recall, the exact product differs from the public case, and caregivers can document official guidance.",
-    "Avoid claims such as 'dangerous product' unless a cited authority directly supports that wording."
+    "Avoid claims such as 'dangerous product' unless a cited authority directly supports that wording.",
+    "Do not use 판매량순/쿠팡추천/인플루언서 실험 영상 as primary proof. Use ranking and media signals only after exact model/lot/jurisdiction identity and official checks are complete.",
+    "Delay ranking-page-based purchasing if any required gate is unknown; complete official lane check, seller authenticity, and return policy first."
   ],
   "nextActions": [
     "Record exact model, batch, country, purchase date, and seller.",
