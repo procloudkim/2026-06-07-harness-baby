@@ -4,6 +4,15 @@
 
 이 문서는 BabyGear Risk Radar Codex plugin을 한글로 사용할 때 MAS 토론을 일관되게 실행하기 위한 기준입니다. 목표는 부모가 불안을 줄이고 다음 확인 행동을 정하도록 돕는 것이며, 특정 제품을 의학적으로 안전하다고 또는 위험하다고 단정하지 않습니다.
 
+## Trust Ledger workflow additions
+
+- Product Identity Intake를 먼저 수행합니다: 제품명, model/SKU, serial, batch/date code, 구매 국가, 사용 맥락이 없으면 recall match와 certification status를 HOLD로 둡니다.
+- Trust Ledger는 제조사 primary statement, official regulator source, 기사, 사용자 제공 media cue, 부모 관찰을 행 단위로 분리하고 source tier, claim, limitation, parent action을 남깁니다.
+- Korean Official Source Lanes는 SafetyKorea/KATS/KC, Food Safety Korea/MFDS, MFDS open-data recall APIs를 확인 경로로 둡니다. 정적 문서는 source lane을 설명할 뿐 live lookup 결과가 아닙니다.
+- Evidence Completeness는 체크리스트/상태 게이트이며 numeric safety score가 아닙니다.
+- expert channels are lens-only: 전문가 채널, YouTube, SNS persona는 질문과 escalation lens를 만들 수 있지만 factual evidence나 제품 verdict가 아닙니다.
+- Philips Avent와 Fisher-Price 같은 실제 브랜드명은 public-source case notes로만 사용합니다.
+
 ## 공식 출처 우선순위
 
 2026-06-07 세션에서 확인한 공식 출처를 다음 순서로 우선합니다.

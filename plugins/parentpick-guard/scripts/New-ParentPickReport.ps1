@@ -2,23 +2,49 @@
 param(
     [string] $InputPath = (Join-Path $PSScriptRoot '..\examples\avent-pacifier-case.json'),
     [string] $OutputPath = (Join-Path $PSScriptRoot '..\generated\sample-report.html'),
-    [string] $TemplatePath = (Join-Path $PSScriptRoot '..\templates\report-template.html')
+    [string] $TemplatePath = (Join-Path $PSScriptRoot '..\templates\report-template.html'),
+    [string] $GeneratedAt = ''
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-function Resolve-LocalPath {
+$pluginRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$repoRoot = [System.IO.Path]::GetFullPath((Join-Path $pluginRoot '..\..'))
+
+function Test-PathInsideRoot {
     param(
         [Parameter(Mandatory)]
-        [string] $Path
+        [string] $FullPath,
+        [Parameter(Mandatory)]
+        [string] $RootPath
+    )
+
+    $rootWithSeparator = $RootPath.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+    return $FullPath.Equals($RootPath, [System.StringComparison]::OrdinalIgnoreCase) -or
+        $FullPath.StartsWith($rootWithSeparator, [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+function Resolve-RepoPath {
+    param(
+        [Parameter(Mandatory)]
+        [string] $Path,
+        [Parameter(Mandatory)]
+        [string] $Label
     )
 
     if ([System.IO.Path]::IsPathRooted($Path)) {
-        return [System.IO.Path]::GetFullPath($Path)
+        $fullPath = [System.IO.Path]::GetFullPath($Path)
+    }
+    else {
+        $fullPath = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $Path))
     }
 
-    return [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $Path))
+    if (-not (Test-PathInsideRoot -FullPath $fullPath -RootPath $repoRoot)) {
+        throw "$Label must stay inside repository root: $Path"
+    }
+
+    return $fullPath
 }
 
 function Get-Field {
@@ -74,16 +100,17 @@ function Assert-RequiredTextField {
         [Parameter(Mandatory)]
         [object] $Object,
         [Parameter(Mandatory)]
-        [string] $Name
+        [string] $Name,
+        [string] $Path = $Name
     )
 
     $property = $Object.PSObject.Properties[$Name]
     if ($null -eq $property -or $null -eq $property.Value) {
-        throw "Input JSON is missing required field: $Name"
+        throw "Input JSON is missing required field: $Path"
     }
 
-    if ([string]::IsNullOrWhiteSpace([string] $property.Value)) {
-        throw "Input JSON field must be a non-empty string: $Name"
+    if (-not ($property.Value -is [string]) -or [string]::IsNullOrWhiteSpace([string] $property.Value)) {
+        throw "Input JSON field must be a non-empty string: $Path"
     }
 }
 
@@ -108,6 +135,125 @@ function Assert-RequiredListField {
     $usableItems = @($items | Where-Object { $null -ne $_ })
     if ($usableItems.Count -eq 0) {
         throw "Input JSON field must contain at least one usable item: $Name"
+    }
+}
+
+function Assert-ObjectValue {
+    param(
+        [AllowNull()]
+        [object] $Value,
+        [Parameter(Mandatory)]
+        [string] $Path
+    )
+
+    if ($null -eq $Value -or -not ($Value -is [System.Management.Automation.PSCustomObject])) {
+        throw "Input JSON field must be an object: $Path"
+    }
+
+    return $Value
+}
+
+function Assert-RequiredObjectField {
+    param(
+        [Parameter(Mandatory)]
+        [object] $Object,
+        [Parameter(Mandatory)]
+        [string] $Name,
+        [string] $Path = $Name
+    )
+
+    $property = $Object.PSObject.Properties[$Name]
+    if ($null -eq $property -or $null -eq $property.Value) {
+        throw "Input JSON is missing required field: $Path"
+    }
+
+    return Assert-ObjectValue -Value $property.Value -Path $Path
+}
+
+function Assert-RequiredArrayField {
+    param(
+        [Parameter(Mandatory)]
+        [object] $Object,
+        [Parameter(Mandatory)]
+        [string] $Name,
+        [string] $Path = $Name
+    )
+
+    $property = $Object.PSObject.Properties[$Name]
+    if ($null -eq $property -or $null -eq $property.Value) {
+        throw "Input JSON is missing required field: $Path"
+    }
+
+    if (-not ($property.Value -is [array])) {
+        throw "Input JSON field must be an array: $Path"
+    }
+
+    $items = @($property.Value)
+    if ($items.Count -eq 0) {
+        throw "Input JSON field must contain at least one item: $Path"
+    }
+
+    $usableItems = @($items | Where-Object { $null -ne $_ })
+    if ($usableItems.Count -eq 0) {
+        throw "Input JSON field must contain at least one usable item: $Path"
+    }
+
+    return $items
+}
+
+function Assert-ProductIdentity {
+    param([Parameter(Mandatory)][object] $Report)
+
+    $identity = Assert-RequiredObjectField -Object $Report -Name 'productIdentity'
+    foreach ($field in @('exactModel', 'batchOrLot', 'jurisdiction', 'purchaseContext', 'certificationStatus', 'recallStatus')) {
+        Assert-RequiredTextField -Object $identity -Name $field -Path "productIdentity.$field"
+    }
+}
+
+function Assert-TrustLedger {
+    param([Parameter(Mandatory)][object] $Report)
+
+    $claimTypes = @('verified-fact', 'source-reported-claim', 'inference', 'unknown', 'parent-action')
+    $rows = @(Assert-RequiredArrayField -Object $Report -Name 'trustLedger')
+    for ($index = 0; $index -lt $rows.Count; $index++) {
+        $row = Assert-ObjectValue -Value $rows[$index] -Path "trustLedger[$index]"
+        foreach ($field in @('claimType', 'evidenceItem', 'sourceTier', 'sourceLane', 'whatItProves', 'whatItCannotProve', 'timeValidity', 'batchApplicability', 'jurisdictionFit', 'conflictEdges', 'parentActionImpact')) {
+            Assert-RequiredTextField -Object $row -Name $field -Path "trustLedger[$index].$field"
+        }
+
+        $claimType = Get-Field $row 'claimType'
+        if ($claimType -notin $claimTypes) {
+            throw "Input JSON trustLedger[$index].claimType must be one of: $($claimTypes -join ', ')"
+        }
+    }
+}
+
+function Assert-KoreanSourceLanes {
+    param([Parameter(Mandatory)][object] $Report)
+
+    $lanes = @(Assert-RequiredArrayField -Object $Report -Name 'koreanSourceLanes')
+    for ($index = 0; $index -lt $lanes.Count; $index++) {
+        $lane = Assert-ObjectValue -Value $lanes[$index] -Path "koreanSourceLanes[$index]"
+        foreach ($field in @('laneId', 'sourceName', 'jurisdiction', 'productClass', 'proofBoundary', 'freshnessRule', 'parentAction')) {
+            Assert-RequiredTextField -Object $lane -Name $field -Path "koreanSourceLanes[$index].$field"
+        }
+    }
+}
+
+function Assert-EvidenceCompleteness {
+    param([Parameter(Mandatory)][object] $Report)
+
+    $completeness = Assert-RequiredObjectField -Object $Report -Name 'evidenceCompleteness'
+    foreach ($field in @('status', 'checkedAt')) {
+        Assert-RequiredTextField -Object $completeness -Name $field -Path "evidenceCompleteness.$field"
+    }
+
+    $checks = @(Assert-RequiredArrayField -Object $completeness -Name 'checks' -Path 'evidenceCompleteness.checks')
+    for ($index = 0; $index -lt $checks.Count; $index++) {
+        $check = Assert-ObjectValue -Value $checks[$index] -Path "evidenceCompleteness.checks[$index]"
+        foreach ($field in @('item', 'status', 'parentAction')) {
+            Assert-RequiredTextField -Object $check -Name $field -Path "evidenceCompleteness.checks[$index].$field"
+        }
     }
 }
 
@@ -193,6 +339,124 @@ function New-SourceRows {
     return $rows -join [Environment]::NewLine
 }
 
+function New-ProductIdentityRows {
+    param([Parameter(Mandatory)][object] $Identity)
+
+    $labels = [ordered] @{
+        'exactModel' = 'Exact model'
+        'batchOrLot' = 'Batch or lot'
+        'jurisdiction' = 'Jurisdiction'
+        'purchaseContext' = 'Purchase context'
+        'certificationStatus' = 'Certification status'
+        'recallStatus' = 'Recall status'
+    }
+
+    $rows = foreach ($field in $labels.Keys) {
+        $label = ConvertTo-HtmlText $labels[$field]
+        $value = ConvertTo-HtmlText (Get-Field $Identity $field)
+        "<tr><th>$label</th><td>$value</td></tr>"
+    }
+
+    return $rows -join [Environment]::NewLine
+}
+
+function New-TrustLedgerRows {
+    param([Parameter(Mandatory)][object] $Ledger)
+
+    $rows = foreach ($row in @($Ledger)) {
+        $claimType = ConvertTo-HtmlText (Get-Field $row 'claimType')
+        $evidenceItem = ConvertTo-HtmlText (Get-Field $row 'evidenceItem')
+        $sourceTier = ConvertTo-HtmlText (Get-Field $row 'sourceTier')
+        $sourceLane = ConvertTo-HtmlText (Get-Field $row 'sourceLane')
+        $whatItProves = ConvertTo-HtmlText (Get-Field $row 'whatItProves')
+        $whatItCannotProve = ConvertTo-HtmlText (Get-Field $row 'whatItCannotProve')
+        $timeValidity = ConvertTo-HtmlText (Get-Field $row 'timeValidity')
+        $batchApplicability = ConvertTo-HtmlText (Get-Field $row 'batchApplicability')
+        $jurisdictionFit = ConvertTo-HtmlText (Get-Field $row 'jurisdictionFit')
+        $conflictEdges = ConvertTo-HtmlText (Get-Field $row 'conflictEdges')
+        $parentActionImpact = ConvertTo-HtmlText (Get-Field $row 'parentActionImpact')
+
+        @"
+<tr>
+  <td><span class="badge">$claimType</span><br>$evidenceItem</td>
+  <td><strong>$sourceTier</strong><br>$sourceLane</td>
+  <td><strong>Proves:</strong> $whatItProves<br><strong>Cannot prove:</strong> $whatItCannotProve</td>
+  <td><strong>Time:</strong> $timeValidity<br><strong>Batch:</strong> $batchApplicability<br><strong>Jurisdiction:</strong> $jurisdictionFit</td>
+  <td><strong>Conflicts:</strong> $conflictEdges<br><strong>Parent action:</strong> $parentActionImpact</td>
+</tr>
+"@
+    }
+
+    return $rows -join [Environment]::NewLine
+}
+
+function New-KoreanSourceLaneRows {
+    param([Parameter(Mandatory)][object] $Lanes)
+
+    $rows = foreach ($lane in @($Lanes)) {
+        $laneId = ConvertTo-HtmlText (Get-Field $lane 'laneId')
+        $sourceName = ConvertTo-HtmlText (Get-Field $lane 'sourceName')
+        $jurisdiction = ConvertTo-HtmlText (Get-Field $lane 'jurisdiction')
+        $productClass = ConvertTo-HtmlText (Get-Field $lane 'productClass')
+        $proofBoundary = ConvertTo-HtmlText (Get-Field $lane 'proofBoundary')
+        $freshnessRule = ConvertTo-HtmlText (Get-Field $lane 'freshnessRule')
+        $parentAction = ConvertTo-HtmlText (Get-Field $lane 'parentAction')
+
+        @"
+<tr>
+  <td><strong>$laneId</strong><br>$sourceName</td>
+  <td><strong>$jurisdiction</strong><br>$productClass</td>
+  <td><strong>Proof boundary:</strong> $proofBoundary<br><strong>Freshness:</strong> $freshnessRule</td>
+  <td>$parentAction</td>
+</tr>
+"@
+    }
+
+    return $rows -join [Environment]::NewLine
+}
+
+function New-EvidenceCompletenessBlock {
+    param([Parameter(Mandatory)][object] $Completeness)
+
+    $status = ConvertTo-HtmlText (Get-Field $Completeness 'status')
+    $checkedAt = ConvertTo-HtmlText (Get-Field $Completeness 'checkedAt')
+    $rows = foreach ($check in @($Completeness.checks)) {
+        $item = ConvertTo-HtmlText (Get-Field $check 'item')
+        $checkStatus = ConvertTo-HtmlText (Get-Field $check 'status')
+        $parentAction = ConvertTo-HtmlText (Get-Field $check 'parentAction')
+
+        @"
+<tr>
+  <td>$item</td>
+  <td>$checkStatus</td>
+  <td>$parentAction</td>
+</tr>
+"@
+    }
+
+    $checkRows = $rows -join [Environment]::NewLine
+
+    return @"
+<div class="panel">
+  <p><strong>Status:</strong> $status</p>
+  <p><strong>Checked at:</strong> $checkedAt</p>
+  <p class="muted">Evidence completeness is a checklist for missing proof, not a numeric safety score or product verdict.</p>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>Check</th>
+      <th>Status</th>
+      <th>Parent action</th>
+    </tr>
+  </thead>
+  <tbody>
+    $checkRows
+  </tbody>
+</table>
+"@
+}
+
 function New-PersonaCards {
     param([AllowNull()][object] $Personas)
 
@@ -252,9 +516,9 @@ function New-MeceSections {
     return $cards -join [Environment]::NewLine
 }
 
-$inputFullPath = Resolve-LocalPath $InputPath
-$outputFullPath = Resolve-LocalPath $OutputPath
-$templateFullPath = Resolve-LocalPath $TemplatePath
+$inputFullPath = Resolve-RepoPath -Path $InputPath -Label 'InputPath'
+$outputFullPath = Resolve-RepoPath -Path $OutputPath -Label 'OutputPath'
+$templateFullPath = Resolve-RepoPath -Path $TemplatePath -Label 'TemplatePath'
 
 if (-not (Test-Path -LiteralPath $inputFullPath)) {
     throw "Input file not found: $inputFullPath"
@@ -275,12 +539,23 @@ foreach ($field in @('sources', 'meceSections')) {
     Assert-RequiredListField -Object $report -Name $field
 }
 
+Assert-ProductIdentity -Report $report
+Assert-TrustLedger -Report $report
+Assert-KoreanSourceLanes -Report $report
+Assert-EvidenceCompleteness -Report $report
 Assert-SourceTextFields -Sources $report.sources
 Assert-SourceUrls -Sources $report.sources
 
+$generatedAtValue = if ([string]::IsNullOrWhiteSpace($GeneratedAt)) {
+    (Get-Date).ToString('yyyy-MM-dd HH:mm:ss K')
+}
+else {
+    $GeneratedAt
+}
+
 $tokens = [ordered] @{
     '{{ReportTitle}}' = ConvertTo-HtmlText (Get-Field $report 'reportTitle')
-    '{{GeneratedAt}}' = ConvertTo-HtmlText ((Get-Date).ToString('yyyy-MM-dd HH:mm:ss K'))
+    '{{GeneratedAt}}' = ConvertTo-HtmlText $generatedAtValue
     '{{GeneratedFor}}' = ConvertTo-HtmlText (Get-Field $report 'generatedFor' 'ParentPick Guard')
     '{{EvidenceGrade}}' = ConvertTo-HtmlText (Get-Field $report 'evidenceGrade' 'Not graded')
     '{{ProductName}}' = ConvertTo-HtmlText (Get-Field $report 'productName')
@@ -289,6 +564,10 @@ $tokens = [ordered] @{
     '{{DecisionNeed}}' = ConvertTo-HtmlText (Get-Field $report 'decisionNeed')
     '{{ClaimBoundary}}' = ConvertTo-HtmlText (Get-Field $report 'claimBoundary' 'Public-source case note only.')
     '{{SummaryList}}' = ConvertTo-HtmlList $report.summary
+    '{{ProductIdentityRows}}' = New-ProductIdentityRows $report.productIdentity
+    '{{TrustLedgerRows}}' = New-TrustLedgerRows $report.trustLedger
+    '{{KoreanSourceLaneRows}}' = New-KoreanSourceLaneRows $report.koreanSourceLanes
+    '{{EvidenceCompletenessBlock}}' = New-EvidenceCompletenessBlock $report.evidenceCompleteness
     '{{SourceRows}}' = New-SourceRows $report.sources
     '{{PersonaCards}}' = New-PersonaCards $report.personas
     '{{MeceSections}}' = New-MeceSections $report.meceSections
@@ -315,4 +594,7 @@ Set-Content -LiteralPath $outputFullPath -Value $html -Encoding UTF8
     OutputPath = $outputFullPath
     SourceCount = @($report.sources).Count
     SectionCount = @($report.meceSections).Count
+    TrustLedgerCount = @($report.trustLedger).Count
+    KoreanSourceLaneCount = @($report.koreanSourceLanes).Count
+    EvidenceCheckCount = @($report.evidenceCompleteness.checks).Count
 }

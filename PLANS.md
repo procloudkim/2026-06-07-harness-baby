@@ -16,4 +16,4 @@ Ship a public-repo-ready Codex Plugin that helps newborn parents transform baby-
 
 ## Current Method
 
-Static local plugin with deterministic PowerShell tools. No web crawling, no paid APIs, no medical diagnosis. Current hardening focus: G007 source-map row validation while keeping evidence replay scoped through G006/G005 until new evidence is captured.
+Static local plugin with deterministic PowerShell tools. No web crawling, no paid APIs, no medical diagnosis. Current hardening focus: repository marketplace drift hardening for `parentpick-guard`, with the ParentPick verifier requiring the marketplace entry instead of treating it as optional.

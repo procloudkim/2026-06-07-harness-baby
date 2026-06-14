@@ -51,3 +51,43 @@ The BabyGear skill now points Korean outputs to `docs\KOREAN_MAS_ROUNDS.md` for 
 ### Source freshness log
 
 `docs\SOURCE_FRESHNESS_LOG.md` records the 2026-06-07 KST current-session official-source checks that informed the Korean demo guardrails. It is deliberately a static audit trail, not a live recall lookup or crawler, so the plugin remains safe to install locally while still showing which official URLs and date boundaries shaped the demo cases.
+
+## 2026-06-10
+
+### ParentPick marketplace drift hardening
+
+The repository-local marketplace now includes `parentpick-guard` with source path `./plugins/parentpick-guard`, while preserving the existing `babygear-risk-radar` root plugin entry. The ParentPick verifier now fails when that marketplace entry is missing, so future drift is caught by the documented PowerShell validation command.
+
+## 2026-06-14
+
+### T3 root validation contract
+
+The root validator now checks the new trust workflow across the repository instead of relying only on ParentPick's plugin-local regression. It asserts ParentPick sample JSON fields for product identity, Trust Ledger rows, Korean source lanes, and evidence completeness checks; generated HTML sections for Product Identity Intake, Trust Ledger, Korean Official Source Lanes, static not-live-lookup wording, Food Safety Korea/MFDS, SafetyKorea/KATS/KC, MFDS open-data, Evidence Completeness, and lens-only persona evidence; and README/Korean quickstart/checklist discoverability.
+
+### Static source lanes, not live lookup
+
+Korean official source lanes are accepted as workflow routing metadata unless an active session performs and logs an official lookup. SafetyKorea/KATS/KC, KIPS, Food Safety Korea/MFDS, MFDS open-data, Imported Food Information Maru, and manufacturer notices each keep their own proof boundary so certification scope, recall status, food recall records, and manufacturer responses are not merged into a product verdict.
+
+### Content safety remains verdict-averse
+
+The content-safety scan blocks broader real-brand safe/dangerous phrasing and numeric safety score style output. The allowed wording is public-source case-note framing, explicit unknowns, evidence completeness as a checklist, and parent actions that point to official channels or clinicians without diagnosing or claiming a real product is safe or dangerous.
+
+### Korean prompt generator parity repair
+
+Root validation exposed that the Korean prompt generator was older than the checked-in prompt packet. The generator was updated to emit the existing Trust Ledger, product identity, Korean official source-lane, and expert-channel lens-only wording so parity validation preserves the newer workflow instead of weakening it.
+
+### Context-mining drift guard for stale surfaces
+
+The context-mining review found that Korean plugin output, the Korean mock page, Korean MAS guide, demo script, and final report copies lagged the Trust Ledger implementation. The fix keeps those surfaces concise but requires them to carry the same Product Identity Intake, Korean Official Source Lanes, Evidence Completeness, and expert channels are lens-only contract as the newer ParentPick surfaces.
+
+The root validator is the drift guard for this phase. It now fails if any of the three Korean demo surfaces or the demo/final report surfaces omit those workflow terms, so future edits cannot leave the public demo narrative behind the implemented Trust Ledger workflow.
+
+### Worktree hygiene policy
+
+The repository now treats OMO session state as local runtime material unless a specific evidence file is promoted into a tracked audit surface. `.gitignore` uses granular OMO rules instead of ignoring the entire `.omo` directory: committed evidence and fixture paths remain visible, while `.omo/boulder.json`, `.omo/plans/`, `.omo/start-work/`, `.omo/ultraresearch/`, and per-run `.omo/ulw-loop/*/` session directories are ignored by default.
+
+`scripts\Assert-WorktreePolicy.ps1` is the submission-facing dirty-worktree gate. In strict mode it permits tracked `.omo/ulw-loop/*/goals.json` and `ledger.jsonl` process-state changes but blocks other tracked or untracked paths until they are committed, intentionally ignored, or removed. This keeps local agent state from obscuring real submission changes.
+
+A follow-up hygiene adjustment makes the Codex CLI handoff assets (`docs/CODEX_CLI_USAGE.md`, `scripts/Show-CodexPluginUse.ps1`, and `scripts/Assert-WorktreePolicy.ps1`) visible in the tracked worktree, while the local dynamic note `docs/REPO_SYSTEMIZATION.md` is now intentionally ignored. With this split, `Assert-WorktreePolicy.ps1` no longer fails on temporary untracked notes and focuses its blocker signal on actual tracked work deltas.
+
+In the G022 cleanup pass, the strict gate was updated again to allow ULW evidence transcripts as local process artifacts. Added untracked allowlist entries for `.omo/ulw-loop/evidence/` and `.omo/ulw-loop/*/evidence/*` so transient QA evidence for final verification does not block dirty-worktree checks.

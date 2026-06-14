@@ -20,6 +20,8 @@ Korean MAS debate guide and official-source guardrails: `docs/KOREAN_MAS_ROUNDS.
 
 Official source freshness log for Korean demo cases: `docs/SOURCE_FRESHNESS_LOG.md`.
 
+Codex CLI usage handoff: `docs/CODEX_CLI_USAGE.md`.
+
 ## Plugin Structure
 
 ```text
@@ -37,6 +39,7 @@ Official source freshness log for Korean demo cases: `docs/SOURCE_FRESHNESS_LOG.
 ├── docs/MAS_ROUNDS.md
 ├── docs/KOREAN_MAS_ROUNDS.md
 ├── docs/SOURCE_FRESHNESS_LOG.md
+├── docs/CODEX_CLI_USAGE.md
 ├── docs/OPERATION_NOTES.md
 ├── docs/SUBMISSION_CHECKLIST.md
 ├── docs/KOREAN_QUICKSTART.md
@@ -95,6 +98,19 @@ The skill now uses a documented source ladder in `docs/AUTHORITY_SOURCE_MAP.md`.
 
 `docs/SOURCE_FRESHNESS_LOG.md` records the 2026-06-07 KST current-session official source checks behind those Korean demo guardrails.
 
+`docs/CODEX_CLI_USAGE.md` and `scripts/Show-CodexPluginUse.ps1` provide the shortest local path from validation to prompt generation to Codex CLI plugin use.
+
+## Trust And Source-Lane Workflow
+
+The current workflow requires four explicit report surfaces before a parent action is summarized:
+
+- `Product Identity Intake`: exact model, batch or lot, jurisdiction, purchase context, certification status, and recall status stay separate.
+- `Trust Ledger`: each claim records its source lane, what it proves, what it cannot prove, time validity, batch applicability, jurisdiction fit, conflicts, and parent action impact.
+- `Korean Official Source Lanes`: Korean checks route to SafetyKorea/KATS/KC, KIPS, Food Safety Korea/MFDS, MFDS open-data, Imported Food Information Maru, or manufacturer notices only within each lane's proof boundary.
+- `Evidence Completeness`: missing identity, batch, source-lane, and conflict-resolution checks become parent actions. It is not a numeric safety score.
+
+Static examples are public-source case notes, not live recall lookups. YouTube and expert channels are lens-only: they can shape questions and communication, but they do not prove recall status, certification status, product defect, chemical findings, or medical risk without underlying authoritative evidence.
+
 ## Templates
 
 Reusable Markdown scaffolds live in `templates/`:
@@ -118,10 +134,31 @@ Adjacent regression check:
 pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1
 ```
 
+## ParentPick Guard Companion Plugin
+
+This repository also contains the required ParentPick Guard Codex Plugin package under `plugins/parentpick-guard/`. It includes its own manifest, skill, PowerShell wrapper, JSON-to-HTML generator, templates, example input, generated sample report, PNG screenshot asset, and verifier.
+
+Run the ParentPick Guard sample:
+
+```powershell
+pwsh -NoProfile -File .\plugins\parentpick-guard\tools\Invoke-ParentPickGuard.ps1 `
+  -InputPath .\plugins\parentpick-guard\examples\avent-pacifier-case.json `
+  -OutputPath .\plugins\parentpick-guard\generated\sample-report.html
+pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1
+```
+
+The repo-local marketplace includes both `babygear-risk-radar` and `parentpick-guard`; ParentPick Guard is exposed from `./plugins/parentpick-guard`.
+
 Submission summary:
 
 ```powershell
 pwsh -NoProfile -File .\scripts\Show-SubmissionSummary.ps1
+```
+
+Codex CLI usage handoff:
+
+```powershell
+pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1
 ```
 
 Content safety audit:

@@ -12,10 +12,14 @@ https://github.com/procloudkim/2026-06-07-harness-baby
 
 A root-level Codex CLI plugin package named `babygear-risk-radar`. It helps Codex organize baby-product safety concerns into:
 
+- Product Identity Intake.
+- Trust Ledger.
+- Korean Official Source Lanes.
 - Product and usage context.
 - Parent concern summary.
 - MECE evidence map.
 - Evidence tier table.
+- Evidence Completeness checklist/status.
 - Safety and regulatory risk matrix.
 - Brand-claim skepticism review.
 - Alternative product criteria.
@@ -55,6 +59,10 @@ Korean MAS debate and official-source guardrails: `docs/KOREAN_MAS_ROUNDS.md`
 
 Source freshness log: `docs/SOURCE_FRESHNESS_LOG.md`
 
+Codex CLI usage handoff: `docs/CODEX_CLI_USAGE.md`
+
+The Korean workflow lanes include SafetyKorea/KATS/KC, Food Safety Korea/MFDS, and MFDS open-data recall APIs as official-source routing paths. Static demos and reports show where those lanes belong; they are not live recall lookups. expert channels are lens-only and may shape questions or escalation paths, but they are not factual evidence.
+
 ## Validation
 
 Validation: PASS
@@ -71,6 +79,18 @@ Adjacent regression command:
 pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1
 ```
 
+Codex CLI usage handoff command:
+
+```powershell
+pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1
+```
+
+## ParentPick Guard Companion Plugin
+
+The required ParentPick Guard package is implemented under `plugins/parentpick-guard/` with its own `.codex-plugin/plugin.json`, `skills/parentpick-guard/SKILL.md`, PowerShell wrapper, generator, templates, example input, generated sample HTML, and `assets/demo-screenshot.png`.
+
+The repository marketplace includes `parentpick-guard` at `./plugins/parentpick-guard`, and its verifier now fails if that marketplace entry is missing.
+
 ## Demo Screenshot
 
 `assets/demo-screenshot.svg`
@@ -80,6 +100,8 @@ pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps
 - No live web, recall, or regulator lookup is performed by the plugin package.
 - No medical diagnosis is provided.
 - No affiliate recommendations are included.
+- Real-brand names are used only as public-source case notes.
+- Evidence Completeness is a checklist/status gate, not a safety score.
 - Evidence freshness depends on the user/Codex session supplying current sources.
 
 ## Submission Status

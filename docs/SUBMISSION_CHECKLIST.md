@@ -32,7 +32,9 @@ Fields reported by the command:
 - KoreanPromptPacket.
 - KoreanMASRounds.
 - SourceFreshnessLog.
+- CodexCliUsage.
 - PromptGeneratorCommand.
+- UsageHandoffCommand.
 - Validator command.
 
 ## Acceptance Status
@@ -50,6 +52,12 @@ Fields reported by the command:
 | Korean plugin-run output | PASS | `examples/korean-plugin-run-output.md`. |
 | Korean MAS rounds and source guardrails | PASS | `docs/KOREAN_MAS_ROUNDS.md`. |
 | Official source freshness log | PASS | `docs/SOURCE_FRESHNESS_LOG.md`. |
+| Trust Ledger workflow | PASS | ParentPick sample JSON, generated HTML, `docs/AUTHORITY_SOURCE_MAP.md`, README, Korean quickstart. |
+| Product Identity Intake | PASS | ParentPick sample JSON and generated HTML keep model, batch/lot, jurisdiction, certification status, and recall status separate. |
+| Korean Official Source Lanes | PASS | SafetyKorea/KATS/KC, KIPS, Food Safety Korea/MFDS, MFDS open-data, Imported Food Information Maru, and manufacturer-notice lanes are documented and validated. |
+| Evidence Completeness checklist | PASS | ParentPick sample and generated HTML present missing-evidence checks as parent actions, not a safety score. |
+| Expert channels lens-only boundary | PASS | Skill/docs treat YouTube and expert channels as reasoning lenses, not factual authority for recall, certification, product defect, chemical finding, or medical risk. |
+| Codex CLI usage handoff | PASS | `docs/CODEX_CLI_USAGE.md`, `scripts\Show-CodexPluginUse.ps1`. |
 | Validation script | PASS | `scripts/validate-plugin.ps1`. |
 | Content safety audit | PASS | `scripts/Test-ContentSafety.ps1`. |
 | MAS-QA report | PASS | `reports/MAS_QA_REPORT.md`. |
@@ -69,10 +77,12 @@ Fields reported by the command:
 pwsh -NoProfile -File .\scripts\validate-plugin.ps1
 pwsh -NoProfile -File .\scripts\Test-ContentSafety.ps1
 pwsh -NoProfile -File .\scripts\New-BabyGearDemoPrompt.ps1
+pwsh -NoProfile -File .\scripts\Show-SubmissionSummary.ps1
+pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1
 pwsh -NoProfile -File .\plugins\parentpick-guard\scripts\Test-ParentPickGuard.ps1
 ```
 
-Expected status for these commands: `PASS`.
+Expected status: validator, content safety, prompt generator, Codex usage handoff, and ParentPick regression return `PASS`; submission summary returns `READY`.
 
 ## Demo Screenshot Path
 

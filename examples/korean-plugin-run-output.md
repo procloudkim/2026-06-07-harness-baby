@@ -2,6 +2,8 @@
 
 아래는 `babygear-risk-radar` skill을 사용해 한글 mock page와 같은 케이스 묶음을 정리했을 때의 예시 출력입니다. 이 문서는 의료 조언이나 제품 안전 판정이 아니라, 근거와 불확실성을 분리하는 Codex 출력 샘플입니다.
 
+2026-06-14 Trust Ledger workflow update: 이 예시는 Product Identity Intake, Korean Official Source Lanes, Evidence Completeness, 그리고 expert channels are lens-only 경계를 포함합니다. 실제 브랜드명은 public-source case notes로만 쓰며, 특정 제품을 안전/위험하다고 단정하지 않습니다.
+
 ## Product and Usage Context
 
 | 항목 | 내용 |
@@ -9,6 +11,31 @@
 | 범위 | Philips Avent 쪽쪽이/제품 FAQ, 사용자 제공 YouTube case-2, Philips Avent monitor replacement, Fisher-Price CPSC recall context |
 | 사용자 의사결정 | 계속 사용, 일시 중단, 공식 확인, 대체 기준 탐색 중 무엇을 먼저 할지 정리 |
 | 핵심 원칙 | 브랜드 신뢰와 공식 근거를 분리하고, media cue는 검증 전 intake로 둔다 |
+
+## Product Identity Intake
+
+| Field | Intake Rule |
+| --- | --- |
+| Exact product identity | 제품명, model/SKU, serial, batch/date code, 구매 국가, 사용 맥락을 먼저 기록한다. |
+| Public-source case boundary | Philips Avent와 Fisher-Price 이름은 public-source case notes로만 사용한다. |
+| Missing identity status | 모델·batch가 빠지면 recall match나 certification status는 HOLD로 둔다. |
+
+## Trust Ledger
+
+| Ledger Row | Source Type | Status | Use |
+| --- | --- | --- | --- |
+| Philips Avent BPA FAQ | Manufacturer primary statement | NEEDS CORROBORATION | 제조사 주장과 independent proof를 분리한다. |
+| User-provided YouTube case-2 | Media cue | HOLD | expert channels are lens-only와 같은 방식으로 질문 생성에만 사용한다. |
+| Fisher-Price CPSC recall context | Official regulator source | VERIFY EXACT MATCH | 모델/SKU/date code가 일치할 때만 parent action으로 승격한다. |
+
+## Korean Official Source Lanes and Evidence Completeness
+
+| Lane | Evidence Completeness Check |
+| --- | --- |
+| SafetyKorea/KATS/KC | KC certification scope, model identifier, date code, jurisdiction이 있는지 확인한다. |
+| Food Safety Korea/MFDS | 식품접촉·리콜 맥락이면 Food Safety Korea/MFDS 또는 MFDS open-data recall APIs로 확인할 질문을 만든다. |
+| Static demo boundary | 이 정적 예시는 source lane을 보여줄 뿐 live lookup 결과가 아니다. |
+| Evidence Completeness | 체크리스트/상태 게이트이며 numeric safety score가 아니다. |
 
 ## Parent Concern Summary
 

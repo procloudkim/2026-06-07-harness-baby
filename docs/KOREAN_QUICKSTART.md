@@ -28,6 +28,7 @@ https://github.com/procloudkim/2026-06-07-harness-baby
 | MAS 라운드 | `docs/MAS_ROUNDS.md` |
 | 한글 MAS 라운드/공식 출처 가드레일 | `docs/KOREAN_MAS_ROUNDS.md` |
 | 공식 출처 freshness log | `docs/SOURCE_FRESHNESS_LOG.md` |
+| Codex CLI 사용 handoff | `docs/CODEX_CLI_USAGE.md` |
 | 한글 mock page | `mockups/korean-parent-risk-radar.html` |
 | 재사용 템플릿 | `templates/` |
 
@@ -39,6 +40,7 @@ PowerShell 7에서 repository root 기준으로 실행합니다.
 pwsh -NoProfile -File .\scripts\validate-plugin.ps1
 pwsh -NoProfile -File .\scripts\Test-ContentSafety.ps1
 pwsh -NoProfile -File .\scripts\Show-SubmissionSummary.ps1
+pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1
 pwsh -NoProfile -File .\scripts\New-BabyGearDemoPrompt.ps1
 ```
 
@@ -109,6 +111,29 @@ docs/SOURCE_FRESHNESS_LOG.md
 ```
 
 이 문서는 2026-06-07 KST 현재 세션에서 확인한 Philips official support pages, CPSC recall/infant sleep product pages, AAP Safe Sleep, CDC Safe Sleep 출처와 적용 경계를 기록합니다. 실제 부모 의사결정에서는 같은 공식 출처를 다시 확인해야 합니다.
+
+## Codex CLI 사용 Handoff
+
+```text
+docs/CODEX_CLI_USAGE.md
+```
+
+```powershell
+pwsh -NoProfile -File .\scripts\Show-CodexPluginUse.ps1
+```
+
+이 명령은 local marketplace, plugin manifest, skill file, 한글 prompt packet, 안전 경계, Codex CLI에서 붙여넣을 사용 절차를 한 번에 보여줍니다.
+
+## Trust Ledger / 공식 source lane workflow
+
+ParentPick Guard와 BabyGear Risk Radar의 최신 흐름은 부모 행동 카드를 만들기 전에 다음 표면을 먼저 분리합니다.
+
+- `Product Identity Intake`: exact model, batch/lot, jurisdiction, purchase context, certification status, recall status를 별도 필드로 기록합니다.
+- `Trust Ledger`: 각 주장마다 source lane, 무엇을 증명하는지, 무엇을 증명하지 못하는지, time validity, batch applicability, jurisdiction fit, conflict edge, parent action impact를 기록합니다.
+- `Korean Official Source Lanes`: 한국 맥락에서는 SafetyKorea/KATS/KC, KIPS, Food Safety Korea/MFDS, MFDS open-data, Imported Food Information Maru, manufacturer notice를 각각의 proof boundary 안에서만 사용합니다.
+- `Evidence Completeness`: 부족한 exact identity, batch, jurisdiction, source-lane, conflict-resolution 근거를 parent action으로 남깁니다. 이것은 safety score가 아닙니다.
+
+정적 예시는 public-source case note이며 live lookup이 아닙니다. YouTube와 expert channels are lens-only: 질문과 보호자 커뮤니케이션을 다듬는 데만 쓰고, recall status, certification status, product defect, chemical finding, medical risk를 증명하는 factual authority로 쓰지 않습니다.
 
 ## 알려진 한계
 

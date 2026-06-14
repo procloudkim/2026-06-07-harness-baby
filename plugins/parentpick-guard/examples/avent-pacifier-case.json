@@ -7,6 +7,155 @@
   "decisionNeed": "A parent trusted a familiar baby brand, then found public reports about BPA detection claims. The parent needs a structured way to decide whether to verify, monitor, replace, or seek official guidance.",
   "evidenceGrade": "Mixed public-source evidence: official manufacturer response plus secondary summaries of a consumer-test claim.",
   "claimBoundary": "This demo does not independently claim the product is dangerous. It records public-source case notes and source conflict for parent decision support.",
+  "productIdentity": {
+    "exactModel": "Philips Avent Ultra Air SCF085/60 as named in public-source case notes",
+    "batchOrLot": "Unknown in this static demo; parent must capture package lot or tracking-label evidence from the actual unit",
+    "jurisdiction": "United States public-source context with Korean official source lanes listed for cross-check planning",
+    "purchaseContext": "Demo scenario only; no individual receipt, seller, purchase date, or shipment record is available",
+    "certificationStatus": "Not verified in this static demo; check the applicable regulator, KC lane, or tracking-label record for the exact unit",
+    "recallStatus": "No live recall lookup was performed by this static report; verify current regulator and manufacturer pages before acting"
+  },
+  "trustLedger": [
+    {
+      "claimType": "verified-fact",
+      "evidenceItem": "Philips support pages publicly state Avent pacifier ranges are BPA-free and describe follow-up DEKRA testing.",
+      "sourceTier": "Tier 1 official manufacturer response",
+      "sourceLane": "manufacturer-notice",
+      "whatItProves": "The manufacturer's public position and described follow-up test result.",
+      "whatItCannotProve": "An independent regulator recall finding, the user's exact batch status, or a medical exposure assessment.",
+      "timeValidity": "Source map records page dates checked for the static demo; current claims must be rechecked in-session.",
+      "batchApplicability": "Applies only if the exact model, market, and batch are confirmed to match the source boundary.",
+      "jurisdictionFit": "Manufacturer pages are useful context but do not replace local regulator checks for the purchase country.",
+      "conflictEdges": "Secondary summaries report a dTest BPA detection claim that Philips disputes.",
+      "parentActionImpact": "Record model, batch, purchase country, and receipt before deciding whether to replace or monitor."
+    },
+    {
+      "claimType": "source-reported-claim",
+      "evidenceItem": "Kormedi and DongA Science summaries report a dTest-related BPA detection claim and note manufacturer responses.",
+      "sourceTier": "Tier 3 secondary summaries",
+      "sourceLane": "secondary-news-summary",
+      "whatItProves": "A public concern and source-conflict trigger exists in secondary reporting.",
+      "whatItCannotProve": "The primary laboratory file, regulator confirmation, or the status of a parent's actual unit.",
+      "timeValidity": "Useful as dated case context, not as a current recall status.",
+      "batchApplicability": "Does not identify the user's batch or prove all related models share the same condition.",
+      "jurisdictionFit": "Secondary reports may discuss multiple countries and must be checked against the actual purchase jurisdiction.",
+      "conflictEdges": "Conflicts with the manufacturer's no-detectable-BPA follow-up-test claim.",
+      "parentActionImpact": "Use the conflict to form verification questions rather than a safe-or-dangerous verdict."
+    },
+    {
+      "claimType": "unknown",
+      "evidenceItem": "The parent's exact batch, seller, purchase date, and current local regulator status are not available in the demo input.",
+      "sourceTier": "Intake gap",
+      "sourceLane": "product-identity-intake",
+      "whatItProves": "The report cannot collapse the case to a product verdict without unit-level identity data.",
+      "whatItCannotProve": "Whether the parent's unit is recalled, certified, nonconforming, or equivalent to the reported case sample.",
+      "timeValidity": "Unknown until the parent checks current official sources.",
+      "batchApplicability": "No batch-specific conclusion is available.",
+      "jurisdictionFit": "No jurisdiction-specific conclusion is available until purchase country and applicable source lane are known.",
+      "conflictEdges": "All source claims remain bounded by missing product-identity evidence.",
+      "parentActionImpact": "Capture photos of packaging, lot code, tracking label, receipt, and seller listing."
+    },
+    {
+      "claimType": "parent-action",
+      "evidenceItem": "Caregiver action should prioritize official recall instructions, product damage or choking hazards, clinician guidance, and documented confidence thresholds.",
+      "sourceTier": "Decision support synthesis",
+      "sourceLane": "parent-action-plan",
+      "whatItProves": "A conservative parent workflow can be defined without making a medical or recall authority claim.",
+      "whatItCannotProve": "That the product is safe, dangerous, or clinically relevant for a specific infant.",
+      "timeValidity": "Action criteria must be refreshed when official sources change.",
+      "batchApplicability": "Batch-specific action depends on matched package and source evidence.",
+      "jurisdictionFit": "Local regulator and seller rules govern final escalation.",
+      "conflictEdges": "If official recall records and manufacturer statements conflict, regulator instructions come first within their proof boundary.",
+      "parentActionImpact": "Choose verify, monitor, replace for confidence, or escalate based on documented criteria."
+    }
+  ],
+  "koreanSourceLanes": [
+    {
+      "laneId": "safetykorea-kc",
+      "sourceName": "SafetyKorea/KATS/KC product certification and safety confirmation",
+      "jurisdiction": "South Korea",
+      "productClass": "Children's products where KC certification or safety confirmation applies",
+      "proofBoundary": "Can support certification scope, date, model, and applicable KC safety confirmation only.",
+      "freshnessRule": "Any current or latest Korean claim requires active-session verification and a logged check date.",
+      "parentAction": "Search with the exact model, importer, certification mark, and package language before relying on a KC-related conclusion."
+    },
+    {
+      "laneId": "kips",
+      "sourceName": "Korean product safety certification portal",
+      "jurisdiction": "South Korea",
+      "productClass": "Product safety certification and recall cross-check lane",
+      "proofBoundary": "Supports portal-bounded certification or recall cross-checks when the product identity matches.",
+      "freshnessRule": "Treat static examples as lane names only; verify current portal records before parent action.",
+      "parentAction": "Use exact model, manufacturer, importer, and certification identifiers to cross-check portal records."
+    },
+    {
+      "laneId": "mfds-food-recall",
+      "sourceName": "Food Safety Korea/MFDS recall and sales-suspension records",
+      "jurisdiction": "South Korea",
+      "productClass": "Food, formula, baby food, and food-contact recall context where applicable",
+      "proofBoundary": "Applies to MFDS food recall or sales-suspension records, not general pacifier safety unless the product class fits.",
+      "freshnessRule": "Recheck current MFDS pages before using the lane for a current recall statement.",
+      "parentAction": "Use this lane for food or formula cases and document why the product class fits before citing it."
+    },
+    {
+      "laneId": "mfds-open-data",
+      "sourceName": "MFDS open-data recall APIs",
+      "jurisdiction": "South Korea",
+      "productClass": "Machine-checkable recall records when explicitly queried",
+      "proofBoundary": "Only proves records returned by the chosen API query and parameters.",
+      "freshnessRule": "Record query date, endpoint, parameters, and response status for any current claim.",
+      "parentAction": "Use only with reproducible query details; do not treat this static sample as an API lookup."
+    },
+    {
+      "laneId": "imported-food-maru",
+      "sourceName": "Imported Food Information Maru",
+      "jurisdiction": "South Korea",
+      "productClass": "Imported food or formula import and recall context",
+      "proofBoundary": "Helps with imported food/formula context; it does not decide non-food product safety.",
+      "freshnessRule": "Verify current records for exact importer, product name, and shipment context.",
+      "parentAction": "Use this lane only when the product is food or formula and import context matters."
+    },
+    {
+      "laneId": "manufacturer-notice",
+      "sourceName": "Manufacturer FAQ or public notice",
+      "jurisdiction": "Market-specific manufacturer context",
+      "productClass": "Manufacturer statements for named product lines",
+      "proofBoundary": "Records the manufacturer's position and instructions but ranks below official regulator recall records in conflicts.",
+      "freshnessRule": "Check current market-specific notice pages and capture the date before quoting current guidance.",
+      "parentAction": "Use manufacturer instructions for practical handling, then compare with official regulator lanes if conflict appears."
+    }
+  ],
+  "evidenceCompleteness": {
+    "status": "Incomplete static demo: enough for a source-conflict report, not enough for a product verdict",
+    "checkedAt": "2026-06-07 static sample generation; no live lookup performed in this artifact",
+    "checks": [
+      {
+        "item": "Exact model captured",
+        "status": "Partially captured from public-source case notes",
+        "parentAction": "Confirm package model, age range, country label, and seller listing against the actual unit."
+      },
+      {
+        "item": "Batch or lot captured",
+        "status": "Missing from demo",
+        "parentAction": "Photograph package lot, tracking label, and receipt before applying any source claim."
+      },
+      {
+        "item": "Official recall status checked",
+        "status": "Not checked live by static demo",
+        "parentAction": "Check the applicable regulator and manufacturer pages in the active session before final action."
+      },
+      {
+        "item": "Korean source lane fit",
+        "status": "Lanes listed for planning only",
+        "parentAction": "Use SafetyKorea/KC, KIPS, MFDS, or Imported Food Maru only when product class and jurisdiction match."
+      },
+      {
+        "item": "Primary test evidence obtained",
+        "status": "Unavailable in demo",
+        "parentAction": "Prefer primary laboratory or regulator records over secondary summaries when available."
+      }
+    ]
+  },
   "summary": [
     "Treat the product as a source-conflict case, not a one-line safe-or-dangerous verdict.",
     "Confirm exact model, batch, country of purchase, purchase date, and current manufacturer guidance before acting.",

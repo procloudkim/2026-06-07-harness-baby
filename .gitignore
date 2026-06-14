@@ -13,4 +13,17 @@ coverage/
 .tmp-validator-deps/
 .DS_Store
 Thumbs.db
+linkedin-retrospective.txt
+docs/REPO_SYSTEMIZATION.md
 
+# OMO local runtime artifacts.
+# Keep committed evidence/fixtures visible, but hide per-run session state.
+.omo/boulder.json
+.omo/plans/
+.omo/start-work/
+.omo/ultraresearch/
+.omo/ulw-loop/*/
+!.omo/ulw-loop/evidence/
+!.omo/ulw-loop/evidence/**
+!.omo/ulw-loop/fixtures/
+!.omo/ulw-loop/fixtures/**

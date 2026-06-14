@@ -111,6 +111,12 @@
     .section-card {
       margin-bottom: 12px;
     }
+    .wide-table {
+      min-width: 900px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
     .muted { color: var(--muted); }
     .footer {
       border-top: 1px solid var(--line);
@@ -153,7 +159,65 @@
     </section>
 
     <section>
+      <h2>Product Identity Intake</h2>
+      <p class="muted">These fields define the product boundary for this public-source case note before any parent action is considered.</p>
+      <table>
+        <tbody>
+          {{ProductIdentityRows}}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Trust Ledger</h2>
+      <p class="muted">Each row separates what the evidence proves from what it cannot prove.</p>
+      <div class="table-wrap">
+        <table class="wide-table">
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>Source tier / lane</th>
+              <th>Proof boundary</th>
+              <th>Validity fit</th>
+              <th>Conflict / action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{TrustLedgerRows}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Korean Official Source Lanes</h2>
+      <p class="muted">Static examples list source lanes, not live lookup results. Current or latest claims require an active-session check and a logged date.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Lane</th>
+            <th>Fit</th>
+            <th>Boundary / freshness</th>
+            <th>Parent action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{KoreanSourceLaneRows}}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Evidence Completeness</h2>
+      {{EvidenceCompletenessBlock}}
+    </section>
+
+    <section>
       <h2>Source Map</h2>
+      <div class="panel">
+        <h3>Expert Channel Governance</h3>
+        <p>YouTube and expert channels can shape parent questions and review personas, but they remain lens-only input unless the report records matched primary evidence.</p>
+      </div>
       <table>
         <thead>
           <tr>
